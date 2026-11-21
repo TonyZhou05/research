@@ -1,8 +1,25 @@
 {
-  "updatedAt": "2026-11-21T07:04:54Z",
+  "updatedAt": "2026-11-21T21:26:10Z",
   "title": "Harness Lab",
   "blurb": "Curated tips and methods that make this Field Brief / EM fleet stronger \u2014 Grok bots, Mac CLIs, vault, routines, and launch standards. Keep only what we can apply; not generic AI news.",
   "entries": [
+    {
+      "id": "seat-version-drift-preflight-claude-codex-2026-11-21",
+      "date": "2026-11-21",
+      "displayDate": "Nov 21, 2026",
+      "title": "Seat drift: Mac Claude Code 2.1.221 and Codex 0.156.1 trail the headless fixes our cards cite (changelog head 2.1.330 / Codex 0.171.0)",
+      "href": "https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md",
+      "why": "Recent cards (claude -p exiting 0 on a full disk, settings lost on concurrent saves) only take effect after an upgrade, but the Mac seats are still on older versions. Add a version line to the seat preflight and gate upgrades through the EM loop so KEEP cards describe behavior the fleet actually has.",
+      "source": "packs/2026-11-21-web-harness-lab-pack.md",
+      "tags": [
+        "Mac CLI",
+        "seat health",
+        "Claude",
+        "Codex",
+        "routines"
+      ],
+      "appliedToPlaybook": false
+    },
     {
       "id": "claude-resume-empty-session-invalid-timestamp-2026-11-20",
       "date": "2026-11-20",
