@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-21T21:26:10Z",
+  "updatedAt": "2026-11-22T14:52:46Z",
   "title": "Harness Lab",
   "blurb": "Curated tips and methods that make this Field Brief / EM fleet stronger \u2014 Grok bots, Mac CLIs, vault, routines, and launch standards. Keep only what we can apply; not generic AI news.",
   "entries": [
@@ -18,7 +18,7 @@
         "Codex",
         "routines"
       ],
-      "appliedToPlaybook": false
+      "appliedToPlaybook": true
     },
     {
       "id": "claude-resume-empty-session-invalid-timestamp-2026-11-20",
