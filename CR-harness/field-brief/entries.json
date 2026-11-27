@@ -1,11 +1,102 @@
 {
   "title": "The Field Brief",
   "blurb": "Daily scout surface for CR-Harness and adjacent agent-control research. Public sources only. Not an hourly Cao-style feed — refresh ~daily. Lives under CR-Harness (not hub homepage).",
-  "updatedAt": "2026-11-20T19:50:21-05:00",
+  "updatedAt": "2026-11-27T09:02:32-05:00",
   "timezone": "America/Toronto",
   "cadence": "daily",
-  "briefEdition": "briefs/2026-11-20.html",
+  "briefEdition": "briefs/2026-11-27.html",
   "entries": [
+    {
+      "id": "autopilot-realtime-macro-controller",
+      "title": "AutoPILOT: a real-time game harness that acts between model calls, with macros and closed-loop controllers",
+      "date": "2026-11-27",
+      "summary": "arXiv:2611.28202 (submitted 20 Nov 2026, v2 24 Nov; Zhao, Wang, Yang, Yao et al.). The authors argue that multimodal models can play well when the game waits for them, but often fail when it keeps running, and that much of that gap is in the harness: existing designs such as VISTA still turn each model call into at most one action, so the agent acts only as often as the model thinks. AutoPILOT changes the output side: in each call the model can send a primitive action, start an open-loop macro, or write a closed-loop controller that keeps playing from the screen until it hands control back. To measure this, they build AFK-Bench, 120 diverse browser games grouped by how they respond to inaction and playable in real time or with the clock paused. With GPT-6.1 Sol under the same budgets, they report 68.6% real-time success against 38.3% for VISTA, and on GameWorld AutoPILOT keeps 80.0% in real time while VISTA drops from 84.1% to 42.9%. They also report that the gains hold across closed and open-source models, and that AutoPILOT reaches VISTA's final success rate at a fifth of its API cost.",
+      "tags": [
+        "real-time",
+        "harness",
+        "games",
+        "decision_point",
+        "eval"
+      ],
+      "source_urls": [
+        "https://arxiv.org/abs/2611.28202",
+        "https://autopilot-harness.github.io/"
+      ],
+      "why_it_matters_for_cr": "CR already faces the paused-versus-real-time gap (see the Gym-Anything-RT card). A harness that can keep legally acting between sparse model calls, and that is scored on the same games with the clock running and paused, is directly about how a decision_point should control the engine while the world moves.",
+      "status": "watch"
+    },
+    {
+      "id": "glide-calibrated-decision-deferral",
+      "title": "GLiDE: a single-pass decision model with 2.0% calibration error, so a confidence threshold can defer",
+      "date": "2026-11-27",
+      "summary": "arXiv:2611.26509 (submitted 19 Nov 2026, v2 21 Nov; Allahyar, White, Atreja, Hurn-Maloney, Zaratiana). This paper was submitted on 19 Nov and was not on the 20 Nov board. GLiDE is a family of decision models (0.4B to 27B) that score candidate answers in one forward pass by distilling reasoning teachers, and that remove causal masking from full-attention layers so context, question and candidates interact bidirectionally. On the Hugging Face Decision Index, the authors report that each of the five GLiDE models outscores every alternative of equal or smaller size. GLiDE V1.2 (27B) ranks first on edition 0.4.1 (22 October 2026) with a hidden-set score of 71.52, 2.0% calibration error and 92.9 ms median latency on one GPU, and shares first place on all three versions of the Artificial Analysis Decision Index; both boards are run by their maintainers on closed test sets. With checkpoint averaging and recurrent depth, they report 73.37. In the paper, a post-hoc confidence policy (not a learned abstain option) keeps 56% of answers at a 0.9 threshold with 97.4% accuracy on the board's calibration sample, versus 81.5% accuracy when every answer is accepted.",
+      "tags": [
+        "Jev",
+        "typed-decision",
+        "calibration",
+        "confidence-gate",
+        "eval"
+      ],
+      "source_urls": [
+        "https://arxiv.org/abs/2611.26509"
+      ],
+      "why_it_matters_for_cr": "This is a Jev-class typed chooser with a measured calibration error and a documented defer-by-threshold rule. CR's confidence-gated legal_actions path needs exactly that: act only when the score is high enough, and treat deferral as a caller policy, not as a silent default move.",
+      "status": "watch"
+    },
+    {
+      "id": "shellbench-model-vs-harness",
+      "title": "ShellBench: on everyday tasks, model choice moved the score more than the harness, and the top models were 1.1 points apart",
+      "date": "2026-11-27",
+      "summary": "arXiv:2611.32946 (submitted 24 Nov 2026; Koc, Washikar, Venkataraman et al.). ShellBench is 100 day-to-day tasks drawn from more than 10 million user requests, each set in a realistic workspace with messy files and competing data sources, and graded for both correctness and safety. The authors evaluate 12 models across 5 agent harnesses at 3 reasoning levels, for a total of 53,100 rollouts, 20% of which are on tasks designated for public release. They report that model choice impacts performance more than harness choice, but that the three leading models differ by only 1.1 percentage points: GPT-6 Astra led at 62.5% of attempts, while GPT-6.1 Sol passed 61.4% at about one-sixth of Astra's estimated token cost per attempt. Harness choice had little effect on performance or safety, with all harnesses scoring between 42.9 (Claude Code) and 45.2 (OpenClaw) for pass@1. Most of the rollouts are not on the public task split.",
+      "tags": [
+        "harness",
+        "eval",
+        "benchmark",
+        "cost",
+        "ablation"
+      ],
+      "source_urls": [
+        "https://arxiv.org/abs/2611.32946"
+      ],
+      "why_it_matters_for_cr": "When comparing CR or fleet harnesses, a small harness gap can be real and still much smaller than the model gap. A 1.1-point lead among front-runners should not be read as a large capability jump, and a result that averages over mostly unreleased tasks should be labeled that way.",
+      "status": "watch"
+    },
+    {
+      "id": "transharness-transferable-evolution",
+      "title": "TransHarness: evolve harness interventions that transfer, instead of overfitting the evolution benchmark",
+      "date": "2026-11-27",
+      "summary": "arXiv:2611.33757 (submitted 25 Nov 2026; Xia, Wang, Tong, Liu, Lian, Huang, Liu, Wei, Wang). The authors argue that harness evolution can improve coding agents without updating model weights, but that existing methods can overfit their evolution benchmarks and fail to carry gains to new tasks. TransHarness evolves intervention policies from same-task success–failure contrasts: each policy pairs an execution-context trigger with diagnostic guidance, and cross-task replay plus independent semantic selection keep only policies that intervene selectively and ground corrections in current-task evidence. With 300 source trajectories from outside the test distribution, they report state-of-the-art scores of 76.4% on DeepSWE v1.1 and 95.5% on Terminal-Bench 2.1, 2.4 and 5.6 points above the strongest baseline model, GPT-6 Astra. In the paper, the paired gains of the two highlighted configurations over their respective base harnesses have 95% confidence intervals of [-2.4, 8.8] and [-1.1, 12.4] points, which include zero.",
+      "tags": [
+        "harness",
+        "self-improvement",
+        "eval",
+        "transfer",
+        "acceptance-gate"
+      ],
+      "source_urls": [
+        "https://arxiv.org/abs/2611.33757"
+      ],
+      "why_it_matters_for_cr": "The 18 Nov self-improving-harness card already warned against an ungated rewrite. This paper adds the next failure mode: an evolution loop can look strong on its own benchmark and fail on a new one. A CR harness revision should be accepted only when it helps on a held-out distribution, not just on the tasks that produced the patch, and a gain whose interval includes zero should not be treated as settled.",
+      "status": "watch"
+    },
+    {
+      "id": "schedule-rank-profile-game-eval",
+      "title": "Schedule, Rank, Profile: continuous game evaluation that spends matches where rankings are still uncertain",
+      "date": "2026-11-27",
+      "summary": "arXiv:2611.28368 (submitted 20 Nov 2026; Plomecka, Yan, Sterling, Lipovetz et al.). A one-time game benchmark goes stale as models, prompts, environments and evaluation policies change, and a full round-robin scales poorly while outcomes live on incompatible per-game scales. The authors present a continuous-evaluation framework with three coupled parts: an adaptive scheduler that maps pairwise Bradley–Terry uncertainty to reduced per-pair match targets; a Unified Leaderboard that reduces heterogeneous outcomes to pairwise evidence and fits a game-balanced Bradley–Terry model with bootstrap intervals, so high-throughput games cannot dominate the aggregate ranking; and a skill-profile method that scores each game along diverse skill dimensions, making suite coverage explicit. They evaluate the design on a ten-game suite spanning perfect-information board games, imperfect-information games, and social or language settings. As deployed, the scheduler saved 61.7% of episodes; the authors note that it counted each episode in the two team games as four records, overstating those games' savings, and that the other eight games save 61.9%.",
+      "tags": [
+        "games",
+        "eval",
+        "leaderboard",
+        "decision_point",
+        "cost"
+      ],
+      "source_urls": [
+        "https://arxiv.org/abs/2611.28368"
+      ],
+      "why_it_matters_for_cr": "CR and Game Arena-style leaderboards get expensive and go stale if every model pair plays a full round-robin. An uncertainty-aware schedule, a ranking that does not let one fast game dominate, and an explicit skill profile for which games are in the suite are eval-design choices CR can reuse, including the authors' own caveat about how team-game episodes were counted.",
+      "status": "watch"
+    },
     {
       "id": "mango-arena-seed-rerun-silent-failures",
       "title": "MANGO Arena: silent API failures became \"no order\" moves, and same-seed reruns changed the headline metric up to 17×",
