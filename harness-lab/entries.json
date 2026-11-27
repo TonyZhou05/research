@@ -1,8 +1,26 @@
 {
-  "updatedAt": "2026-11-22T14:52:46Z",
+  "updatedAt": "2026-11-27T13:46:41Z",
   "title": "Harness Lab",
   "blurb": "Curated tips and methods that make this Field Brief / EM fleet stronger \u2014 Grok bots, Mac CLIs, vault, routines, and launch standards. Keep only what we can apply; not generic AI news.",
   "entries": [
+    {
+      "id": "dsh-auth-ok-headless-stream-closed-seat-probe-2026-11-27",
+      "date": "2026-11-27",
+      "displayDate": "Nov 27, 2026",
+      "title": "DSH seat: AUTH_OK on the usage dashboard, but every headless run since Nov 5 dies with STREAM_CLOSED. Probe headless, not just auth",
+      "href": "",
+      "why": "The usage dashboard shows DSH 0.1.5-rc.3 as AUTH_OK with prepaid credits, yet dsh --profile headless exited 1 with 'STREAM_CLOSED: SSE stream ended without [DONE]' within seconds on every Harness Lab rotation try (Nov 5, 8, 9, 15, 18, 22 and 27, run in tmux via grok-tmux-run). Auth OK is not seat usable. Add a short headless smoke probe to the seat preflight and dashboard (e.g. HEADLESS_FAILING with last-failure date), and have rotation skip DSH until a probe passes instead of spending a tmux run each time. Fleet observation from pack seat notes and today's tmux log; root cause not diagnosed.",
+      "source": "packs/2026-11-27-web-harness-lab-pack.md",
+      "tags": [
+        "Mac CLI",
+        "seat health",
+        "DSH",
+        "usage",
+        "honesty",
+        "routines"
+      ],
+      "appliedToPlaybook": false
+    },
     {
       "id": "seat-version-drift-preflight-claude-codex-2026-11-21",
       "date": "2026-11-21",
