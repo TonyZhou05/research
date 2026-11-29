@@ -1,8 +1,26 @@
 {
-  "updatedAt": "2026-11-27T13:46:41Z",
+  "updatedAt": "2026-11-29T21:35:04Z",
   "title": "Harness Lab",
   "blurb": "Curated tips and methods that make this Field Brief / EM fleet stronger \u2014 Grok bots, Mac CLIs, vault, routines, and launch standards. Keep only what we can apply; not generic AI news.",
   "entries": [
+    {
+      "id": "dsh-tool-call-probe-not-noop-2026-11-29",
+      "date": "2026-11-29",
+      "displayDate": "Nov 29, 2026",
+      "title": "DSH seat probe must make one tool call: a no-tool 'PROBE_OK' passes while real headless runs still die with STREAM_CLOSED",
+      "href": "",
+      "why": "Refines the Nov 27 DSH seat-health card. On Nov 29 a trivial `dsh --profile headless \"Reply with exactly: PROBE_OK\"` exited 0, yet the real scout run in tmux (grok-tmux-run) failed again with 'STREAM_CLOSED: SSE stream ended without [DONE]' right after the model said it would fetch pages. A no-tool probe is a false green. Make the seat preflight and dashboard probe do at least one tool call (e.g. a single web fetch) before marking DSH usable, and keep skipping DSH in rotation until that probe passes. Fleet observation from the pack and tmux log; root cause not diagnosed.",
+      "source": "packs/2026-11-29-web-harness-lab-pack.md",
+      "tags": [
+        "Mac CLI",
+        "seat health",
+        "DSH",
+        "usage",
+        "honesty",
+        "probe design"
+      ],
+      "appliedToPlaybook": false
+    },
     {
       "id": "dsh-auth-ok-headless-stream-closed-seat-probe-2026-11-27",
       "date": "2026-11-27",
