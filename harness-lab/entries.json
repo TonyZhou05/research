@@ -1,8 +1,44 @@
 {
-  "updatedAt": "2026-11-29T21:35:04Z",
+  "updatedAt": "2026-11-30T20:52:37Z",
   "title": "Harness Lab",
   "blurb": "Curated tips and methods that make this Field Brief / EM fleet stronger \u2014 Grok bots, Mac CLIs, vault, routines, and launch standards. Keep only what we can apply; not generic AI news.",
   "entries": [
+    {
+      "id": "dsh-tool-call-probe-requires-successful-fetch-2026-11-30",
+      "date": "2026-11-30",
+      "displayDate": "Nov 30, 2026",
+      "title": "DSH tool-call probe must require a successful fetch: a failed tool call can still exit 0 while a real-URL fetch dies with STREAM_CLOSED",
+      "href": "https://github.com/deepseek-ai/deepseek-harness/discussions/4972",
+      "why": "Refines the Nov 29 DSH tool-call probe card. On Nov 30 a headless probe that made one web fetch of https://example.com exited 0 after DNS_ENOTFOUND, which would have marked the seat usable, yet a second probe that fetched the real Claude Code changelog URL failed again with 'STREAM_CLOSED: SSE stream ended without [DONE]'. A tool-call probe is still a false green unless the tool call succeeds (HTTP 200 and a non-empty body). Keep skipping DSH in rotation until that stricter probe passes. Discussion #4972 remains open with no comments since 2026-08-29. Fleet observation from today's probes; root cause not diagnosed.",
+      "source": "packs/2026-11-30-web-harness-lab-pack.md",
+      "tags": [
+        "Mac CLI",
+        "seat health",
+        "DSH",
+        "usage",
+        "honesty",
+        "probe design"
+      ],
+      "appliedToPlaybook": false
+    },
+    {
+      "id": "dsh-seat-version-drift-015rc3-vs-022rc5-2026-11-30",
+      "date": "2026-11-30",
+      "displayDate": "Nov 30, 2026",
+      "title": "Seat drift: Mac DSH is still 0.1.5-rc.3 while npm latest is 0.2.2-rc.5 (0.2.3-alpha.3 published Nov 28)",
+      "href": "https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.2.3-alpha.3",
+      "why": "Same honesty gap as the Nov 21 Claude/Codex seat-drift card, but DSH was never added there. The Mac seat and usage notes still only show installed 0.1.5-rc.3, while `npm view @deepseek-ai/dsh version` is 0.2.2-rc.5 and GitHub published prerelease dsh-v0.2.3-alpha.3 on 2026-11-28. Surface installed vs upstream on the dashboard. Do not upgrade without Tongli's OK: the 0.2.3-alpha.3 notes do not mention STREAM_CLOSED or a missing [DONE] sentinel, so this is not a claimed fix. If a trial upgrade is approved later, re-run the successful-fetch probe first, and note that 0.2.1-rc.1 changed headless API key precedence to environment variables and .env (not saved keys).",
+      "source": "packs/2026-11-30-web-harness-lab-pack.md",
+      "tags": [
+        "Mac CLI",
+        "seat drift",
+        "DSH",
+        "usage",
+        "honesty",
+        "upgrade"
+      ],
+      "appliedToPlaybook": false
+    },
     {
       "id": "dsh-tool-call-probe-not-noop-2026-11-29",
       "date": "2026-11-29",
