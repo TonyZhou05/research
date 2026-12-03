@@ -1,8 +1,26 @@
 {
-  "updatedAt": "2026-12-03T01:43:03Z",
+  "updatedAt": "2026-12-03T21:25:38Z",
   "title": "Harness Lab",
   "blurb": "Curated tips and methods that make this Field Brief / EM fleet stronger \u2014 Grok bots, Mac CLIs, vault, routines, and launch standards. Keep only what we can apply; not generic AI news.",
   "entries": [
+    {
+      "id": "dsh-upgrade-blocked-by-node-24-2026-12-03",
+      "date": "2026-12-03",
+      "displayDate": "Dec 3, 2026",
+      "title": "DSH upgrade path is blocked by Node: current DSH builds need Node 24+, the Mac has Node 22 at most",
+      "href": "https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.2.3-alpha.2",
+      "why": "Refines the Nov 30 DSH seat-drift card. npm latest/next (0.2.2-rc.5) declares engines.node >=24.9.0 and alpha (0.2.3-alpha.3) declares ^24.22.3 || >=26.13.1, while nvm on the Mac has only v18, v20 and v22 (default v22.23.3). A DSH trial upgrade needs a Node 24.22.3+ install under nvm first, keeping 22 as default for other tools unless checked. The usage dashboard should show this as a blocker rather than plain drift.",
+      "source": "packs/2026-12-03-web-harness-lab-pack.md",
+      "tags": [
+        "DSH",
+        "Mac CLI seats",
+        "seat drift",
+        "Node",
+        "nvm",
+        "usage honesty"
+      ],
+      "appliedToPlaybook": false
+    },
     {
       "id": "usage-claude-signed-out-and-login-shell-refresh-2026-12-02",
       "date": "2026-12-02",
