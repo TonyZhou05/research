@@ -1,8 +1,42 @@
 {
-  "updatedAt": "2026-12-03T21:25:38Z",
+  "updatedAt": "2026-12-06T13:55:16Z",
   "title": "Harness Lab",
   "blurb": "Curated tips and methods that make this Field Brief / EM fleet stronger \u2014 Grok bots, Mac CLIs, vault, routines, and launch standards. Keep only what we can apply; not generic AI news.",
   "entries": [
+    {
+      "id": "usage-dsh-version-probe-needs-nvm-inside-collector-2026-12-06",
+      "date": "2026-12-06",
+      "displayDate": "Dec 6, 2026",
+      "title": "Usage dashboard DSH version still resolves to a file:// URI even when refresh.sh runs under /bin/zsh -lc",
+      "href": "https://tonyzhou05.github.io/research/usage/",
+      "why": "Refines the 12-02 KEEP / pending playbook item 19. Wrapping usage-dashboard/refresh.sh in /bin/zsh -lc was not enough today: the collected card still showed DSH ver as a file:// path under nvm's v22 tree and printed Node nvm default v18.17.1. The collector's own dsh --version soft-probe needs an nvm-aware invocation (login-shell subprocess or explicit nvm use) inside collect_and_build.py, not only an outer zsh -lc around the script.",
+      "source": "packs/2026-12-06-web-harness-lab-pack.md",
+      "tags": [
+        "usage honesty",
+        "DSH",
+        "nvm",
+        "Node",
+        "Mac launch standards",
+        "refresh.sh"
+      ],
+      "appliedToPlaybook": false
+    },
+    {
+      "id": "claude-auth-login-slow-renewal-persist-fix-2026-12-06",
+      "date": "2026-12-06",
+      "displayDate": "Dec 6, 2026",
+      "title": "Claude Code 2.1.337: claude auth login no longer loses the new sign-in after a slow token renewal",
+      "href": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md",
+      "why": "Mac Claude is still signed out (12-02 card). When Tongli upgrades past 2.1.221 and re-runs claude auth login, this upstream fix matters. Seat remains 2.1.221, so upgrade-gated \u2014 same bucket as the seat-drift / auth KEEP family; not a new playbook clause until the seat moves.",
+      "source": "packs/2026-12-06-web-harness-lab-pack.md",
+      "tags": [
+        "Claude Code",
+        "auth",
+        "seat drift",
+        "upgrade-gated"
+      ],
+      "appliedToPlaybook": false
+    },
     {
       "id": "dsh-upgrade-blocked-by-node-24-2026-12-03",
       "date": "2026-12-03",
