@@ -1,8 +1,44 @@
 {
-  "updatedAt": "2026-12-06T13:55:16Z",
+  "updatedAt": "2026-12-12T15:49:50Z",
   "title": "Harness Lab",
   "blurb": "Curated tips and methods that make this Field Brief / EM fleet stronger \u2014 Grok bots, Mac CLIs, vault, routines, and launch standards. Keep only what we can apply; not generic AI news.",
   "entries": [
+    {
+      "id": "codex-exec-interrupt-blocked-pipe-unix-2026-12-12",
+      "date": "2026-12-12",
+      "displayDate": "Dec 12, 2026",
+      "title": "Codex 0.175.0: local codex exec on Unix can be interrupted even when an output pipe is blocked",
+      "href": "https://github.com/openai/codex/releases/tag/rust-v0.175.0",
+      "why": "A watchdog or outer timeout that signals a stuck codex exec can fail to stop it if stdout is a blocked pipe. After the Codex seat is upgraded past 0.175.0, that interrupt should work. Mac is still codex-cli 0.156.1, so note it on the seat-drift card; nothing changes today.",
+      "source": "packs/2026-12-12-web-harness-lab-pack.md",
+      "tags": [
+        "Codex",
+        "exec",
+        "interrupt",
+        "watchdog",
+        "pipe",
+        "upgrade"
+      ],
+      "appliedToPlaybook": false
+    },
+    {
+      "id": "claude-p-timeout-over-10m-not-stopped-early-2026-12-12",
+      "date": "2026-12-12",
+      "displayDate": "Dec 12, 2026",
+      "title": "Claude Code 2.1.346: commands with a timeout over 10 minutes are no longer stopped early in claude -p",
+      "href": "https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md",
+      "why": "Long CLI jobs and the watchdog often give a command more than 10 minutes. After the Claude seat is upgraded past 2.1.221, a claude -p command whose own timeout is over 10 minutes should no longer be cut off early. Separate from the 09-26 quiet-background-subagent idle card. Upgrade-gated; fold into the seat-drift family rather than changing the watchdog now.",
+      "source": "packs/2026-12-12-web-harness-lab-pack.md",
+      "tags": [
+        "Claude Code",
+        "claude -p",
+        "timeout",
+        "long jobs",
+        "watchdog",
+        "upgrade"
+      ],
+      "appliedToPlaybook": false
+    },
     {
       "id": "usage-dsh-version-probe-needs-nvm-inside-collector-2026-12-06",
       "date": "2026-12-06",
