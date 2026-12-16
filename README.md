@@ -14,5 +14,7 @@ Live:
 - https://tonyzhou05.github.io/research/fries-trader/
 - https://tonyzhou05.github.io/research/fries-trader/board/
 - https://tonyzhou05.github.io/research/fries-trader/activity/
+- https://tonyzhou05.github.io/research/adong-daily/
+- https://tonyzhou05.github.io/research/adong-daily/editions/2026-12-16.html
 
 Local tooling: ~/Documents/Tonys-agent-playground/{usage-dashboard,harness-lab}/
