@@ -1,8 +1,75 @@
 {
-  "updatedAt": "2026-12-12T15:49:50Z",
+  "updatedAt": "2026-12-17T16:53:51Z",
   "title": "Harness Lab",
   "blurb": "Curated tips and methods that make this Field Brief / EM fleet stronger \u2014 Grok bots, Mac CLIs, vault, routines, and launch standards. Keep only what we can apply; not generic AI news.",
   "entries": [
+    {
+      "id": "claude-resume-no-rerun-after-crash-2026-12-17",
+      "date": "2026-12-17",
+      "displayDate": "Dec 17, 2026",
+      "title": "Claude Code 2.1.349: a resumed session no longer re-runs a command or edit that may already have run",
+      "href": "https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md",
+      "why": "Changelog 2.1.349 says a resumed session sometimes ran a command or edit again after Claude Code was killed or crashed mid-reply; Claude is now told that it may have run already. Relevant to Mac CLI jobs that resume after a crash. Mac is still 2.1.221, so upgrade-gated.",
+      "source": "packs/2026-12-17-web-harness-lab-pack.md",
+      "tags": [
+        "Claude Code",
+        "resume",
+        "crash",
+        "upgrade"
+      ],
+      "appliedToPlaybook": false
+    },
+    {
+      "id": "claude-clamshell-wake-repeat-request-2026-12-17",
+      "date": "2026-12-17",
+      "displayDate": "Dec 17, 2026",
+      "title": "Claude Code 2.1.349: clamshell Mac no longer resends the same long request on each short wake",
+      "href": "https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md",
+      "why": "macOS fix: a MacBook with its lid closed sent the same long request again at each short wake, which used up usage overnight and then failed the turn. This Mac runs in clamshell. Mac seat is still 2.1.221, so upgrade-gated.",
+      "source": "packs/2026-12-17-web-harness-lab-pack.md",
+      "tags": [
+        "Claude Code",
+        "macOS",
+        "clamshell",
+        "usage",
+        "upgrade"
+      ],
+      "appliedToPlaybook": false
+    },
+    {
+      "id": "codex-exec-json-tool-hook-subagent-2026-12-16",
+      "date": "2026-12-16",
+      "displayDate": "Dec 16, 2026",
+      "title": "Codex 0.178.0: codex exec --json reports more tool/hook/subagent activity and labels warnings",
+      "href": "https://github.com/openai/codex/releases/tag/rust-v0.178.0",
+      "why": "Routines and watchdogs that parse codex exec --json get previously missing tool calls, hook prompts, and subagent activity, plus labeled warnings vs errors. /status also warns at 70%/85% of spending limits. Mac is still codex-cli 0.156.1, so upgrade-gated \u2014 same \u00a78 Seat version bucket as the 12-12 interrupt card; nothing changes on the seat today.",
+      "source": "packs/2026-12-16-web-harness-lab-pack.md",
+      "tags": [
+        "Codex",
+        "codex exec",
+        "JSON",
+        "watchdog",
+        "upgrade"
+      ],
+      "appliedToPlaybook": false
+    },
+    {
+      "id": "claude-p-restore-config-from-backup-2026-12-16",
+      "date": "2026-12-16",
+      "displayDate": "Dec 16, 2026",
+      "title": "Claude Code 2.1.348: claude -p can restore a damaged ~/.claude.json from backup",
+      "href": "https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md",
+      "why": "With CLAUDE_CODE_RESTORE_CONFIG_FROM_BACKUP set, claude -p restores a damaged ~/.claude.json from its newest good backup instead of exiting. Also warns on stderr when a managed hook could not run but the turn continues. Useful for Mac CLI seat honesty after upgrade past 2.1.221; seat remains 2.1.221 today.",
+      "source": "packs/2026-12-16-web-harness-lab-pack.md",
+      "tags": [
+        "Claude Code",
+        "claude -p",
+        "config restore",
+        "hooks",
+        "upgrade"
+      ],
+      "appliedToPlaybook": false
+    },
     {
       "id": "codex-exec-interrupt-blocked-pipe-unix-2026-12-12",
       "date": "2026-12-12",
