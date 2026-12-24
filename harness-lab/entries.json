@@ -1,8 +1,60 @@
 {
-  "updatedAt": "2026-12-17T16:53:51Z",
+  "updatedAt": "2026-12-24T02:45:47Z",
   "title": "Harness Lab",
   "blurb": "Curated tips and methods that make this Field Brief / EM fleet stronger \u2014 Grok bots, Mac CLIs, vault, routines, and launch standards. Keep only what we can apply; not generic AI news.",
   "entries": [
+    {
+      "id": "claude-p-structured-output-missing-bg-later-turn-2026-12-24",
+      "date": "2026-12-24",
+      "displayDate": "Dec 24, 2026",
+      "title": "Claude Code 2.1.353: structured_output missing from claude -p --json-schema when background work started a later turn",
+      "href": "https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md",
+      "why": "Parsers of claude -p --output-format json --json-schema could miss structured_output when background work or another session's message started a later turn. 2.1.353 also adds earlier_results (answers of earlier turns) to claude -p JSON output. Upgrade-gated.",
+      "source": "packs/2026-12-24-web-harness-lab-pack",
+      "tags": [
+        "Claude Code",
+        "claude -p",
+        "json-schema",
+        "structured output",
+        "upgrade"
+      ],
+      "appliedToPlaybook": false
+    },
+    {
+      "id": "claude-p-result-truncated-or-empty-thinking-2026-12-24",
+      "date": "2026-12-24",
+      "displayDate": "Dec 24, 2026",
+      "title": "Claude Code 2.1.352: claude -p results held only the last part of the answer, or nothing when the reply ends in thinking",
+      "href": "https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md",
+      "why": "Routines that read the printed claude -p result as proof of done could get a truncated or empty answer (anthropics/claude-code#117290, #117229). Check the saved transcript before trusting a short -p output. Seat 2.1.221, so upgrade-gated.",
+      "source": "packs/2026-12-24-web-harness-lab-pack",
+      "tags": [
+        "Claude Code",
+        "claude -p",
+        "result",
+        "proof",
+        "upgrade"
+      ],
+      "appliedToPlaybook": false
+    },
+    {
+      "id": "claude-p-exit-before-bg-subagent-report-2026-12-24",
+      "date": "2026-12-24",
+      "displayDate": "Dec 24, 2026",
+      "title": "Claude Code 2.1.354: claude -p sometimes exited before a background subagent reported back",
+      "href": "https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md",
+      "why": "Scripted claude -p kicks (collect, EM review seats) that hand work to background subagents could exit before the subagent reported back, when its Monitor or background command ended or a message arrived just as it finished, losing the result a watchdog or reviewer would read. Mac seat is still 2.1.221, so upgrade-gated.",
+      "source": "packs/2026-12-24-web-harness-lab-pack",
+      "tags": [
+        "Claude Code",
+        "claude -p",
+        "background",
+        "subagent",
+        "watchdog",
+        "upgrade"
+      ],
+      "appliedToPlaybook": false
+    },
     {
       "id": "claude-resume-no-rerun-after-crash-2026-12-17",
       "date": "2026-12-17",
