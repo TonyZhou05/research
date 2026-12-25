@@ -1,8 +1,24 @@
 {
-  "updatedAt": "2026-12-24T02:45:47Z",
+  "updatedAt": "2026-12-25T21:35:33Z",
   "title": "Harness Lab",
   "blurb": "Curated tips and methods that make this Field Brief / EM fleet stronger \u2014 Grok bots, Mac CLIs, vault, routines, and launch standards. Keep only what we can apply; not generic AI news.",
   "entries": [
+    {
+      "id": "usage-routine-proxy-still-paused-stale-miss-watch-cron-2026-12-25",
+      "date": "2026-12-25",
+      "displayDate": "Dec 25, 2026",
+      "title": "Usage dashboard routine-fire PROXY still labels the standing Manage routines as paused, and still uses an old Field Brief miss-watch cron",
+      "href": "https://tonyzhou05.github.io/research/usage/",
+      "why": "Usage PROXY honesty. The local dashboard collected 2026-12-25 10:42:09 EST still says PROXY estimated fires/week 47.0, not dollars, not tokens, routines paused, and marks each of the four standing Manage routine rows paused. Those statuses and the miss-watch cron are hardcoded in usage-dashboard/collect_and_build.py. The four routines are enabled. The miss-watch row still uses cron 50 0,6,12,18 * * * (28 fires/week), while the live Field Brief daily miss-watch is weekdays at 11:36 AM (36 11 * * 1-5), so the 47.0 total is the old four-routine math. Next step: update that hardcoded table status and miss-watch cron to the live schedule before treating the PROXY total as current.",
+      "source": "packs/2026-12-25-web-harness-lab-pack.md",
+      "tags": [
+        "usage",
+        "PROXY",
+        "routines",
+        "honesty"
+      ],
+      "appliedToPlaybook": false
+    },
     {
       "id": "claude-p-structured-output-missing-bg-later-turn-2026-12-24",
       "date": "2026-12-24",
