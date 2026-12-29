@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Field Brief edition 2026-11-27 — CR-Harness and agent-control scout ideas, one edition covering public items since the 2026-11-20 brief.">
+  <meta name="theme-color" content="#101828">
+  <meta name="author" content="Tongli Zhou">
+  <title>Field Brief · 2026-11-27 — Tongli Zhou</title>
+  <link rel="canonical" href="https://tonyzhou05.github.io/research/CR-harness/field-brief/briefs/2026-11-27.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #101828; --paper: #f4efe6; --paper-2: #ebe4d8;
+      --cream: #fbf7f0; --ink: #161410; --ink-soft: #5c564c; --ink-faint: #8a8378;
+      --line: #d9d0c3; --accent: #e87324; --accent-dark: #b7480d;
+      --serif: "Fraunces", Iowan Old Style, Charter, Georgia, serif;
+      --sans: "IBM Plex Sans", Inter, ui-sans-serif, sans-serif;
+      --mono: "IBM Plex Mono", ui-monospace, monospace;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+    a { color: var(--accent-dark); text-underline-offset: 2px; }
+    a:hover { color: var(--ink); }
+    .topnav { border-bottom: 1px solid var(--line); background: var(--cream); }
+    .topnav-inner { width: min(860px, calc(100% - 40px)); margin: 0 auto; display: flex; flex-wrap: wrap; gap: 12px 18px; align-items: center; padding: 12px 0; font-size: 0.92rem; }
+    .topnav .brand { font-family: var(--mono); font-weight: 600; font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink); text-decoration: none; }
+    .topnav a { color: var(--ink-soft); text-decoration: none; }
+    .topnav a:hover, .topnav a[aria-current="page"] { color: var(--accent-dark); }
+    .shell { width: min(860px, calc(100% - 40px)); margin: 0 auto; }
+    header.hero { padding: 36px 0 8px; }
+    .kicker { font-family: var(--mono); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent-dark); margin: 0 0 8px; }
+    h1 { font-family: var(--serif); font-size: clamp(1.8rem, 3vw, 2.4rem); font-weight: 600; margin: 0 0 12px; letter-spacing: -0.02em; }
+    .lede { color: var(--ink-soft); max-width: 66ch; margin: 0 0 12px; }
+    .zh { color: var(--ink-faint); font-size: 0.92rem; margin: 0 0 16px; }
+    .meta { display: flex; flex-wrap: wrap; gap: 10px 18px; font-size: 0.9rem; color: var(--ink-soft); margin-bottom: 22px; }
+    .meta strong { color: var(--ink); }
+    .callout { background: #fff7ed; border: 1px solid #f0d2b0; border-radius: 12px; padding: 14px 16px; margin: 0 0 24px; color: var(--ink-soft); }
+    .callout strong { color: var(--ink); }
+    section { margin: 0 0 36px; }
+    h2 { font-family: var(--serif); font-size: 1.4rem; font-weight: 600; margin: 0 0 10px; padding-top: 8px; border-top: 1px solid var(--line); }
+    h3 { font-family: var(--sans); font-size: 1.05rem; font-weight: 600; margin: 18px 0 8px; }
+    p { margin: 0 0 12px; }
+    ul { margin: 0 0 14px; padding-left: 1.25rem; }
+    li { margin: 4px 0; }
+    .pill { display: inline-block; font-family: var(--mono); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; background: #d1fae5; border: 1px solid #a7f3d0; border-radius: 999px; padding: 3px 9px; margin: 0 6px 6px 0; color: #065f46; }
+    .pill.watch { background: #e0e7ff; border-color: #c7d2fe; color: #3730a3; }
+    .cite { font-size: 0.9rem; color: var(--ink-soft); }
+    code { font-family: var(--mono); font-size: 0.86em; background: var(--paper-2); padding: 1px 5px; border-radius: 4px; }
+    footer { border-top: 1px solid var(--line); padding: 22px 0 48px; color: var(--ink-faint); font-size: 0.88rem; }
+  </style>
+</head>
+<body>
+  <nav class="topnav" aria-label="Hub">
+    <div class="topnav-inner">
+      <a class="brand" href="/research/">TZ / Research</a>
+      <a href="/research/">Hub</a>
+      <a href="/research/usage/">Usage</a>
+      <a href="/research/harness/">Harness</a>
+      <a href="/research/harness-lab/">Lab</a>
+      <a href="/research/CR-harness/">CR-Harness</a><a href="/research/dattri-llm/">Dattri-llm</a>
+      <a href="/research/CR-harness/field-brief/" aria-current="page">Field Brief / Scout</a>
+    </div>
+  </nav>
+
+<main class="shell">
+  <header class="hero">
+    <p class="kicker">Deep brief · 2026-11-27 · ET</p>
+    <h1>Field Brief — acting between model calls, a calibrated typed chooser, and whether the harness or the model moves the score</h1>
+    <p class="lede">Friday edition covering public items since the 20 Nov brief (no backfill for 23&ndash;26 Nov). Five new watch cards: a real-time game harness that can keep acting between model calls, a missed 19 Nov decision model with a measured defer-by-confidence rule, a 53,100-rollout comparison of models versus harnesses on everyday tasks, a harness-evolution method aimed at transfer rather than overfitting, and a continuous game-evaluation design that spends matches where rankings are still uncertain.</p>
+    <p class="zh">十一月二十七日简报 · 覆盖二十日之后的公开进展 · 不补发二十三日至二十六日 · 新增五张观察卡片。</p>
+    <div class="meta">
+      <span>Author <strong>Tongli Zhou (TonyZhou05)</strong></span>
+      <span>Cards <strong><a href="/research/CR-harness/field-brief/">entries.json →</a></strong></span>
+      <span>Cadence <strong>daily</strong></span>
+      <span>Previous <strong><a href="2026-11-20.html">2026-11-20</a></strong></span>
+    </div>
+  </header>
+
+  <div class="callout"><strong>Honesty.</strong> The 23&ndash;26 Nov weekday slots were missed; this is one edition dated 27 Nov that covers what appeared after the 20 Nov brief, and those days are not backfilled. The scout used public arXiv abstracts, plus selected HTML sections where noted (GLiDE&rsquo;s confidence-threshold table and TransHarness&rsquo;s paired confidence intervals). Numbers are the authors&rsquo;; I did not re-run them. AutoPILOT and Schedule, Rank, Profile were submitted on 20 Nov after that edition&rsquo;s 17&ndash;19 Nov search window; GLiDE was submitted on 19 Nov and was not on the 20 Nov board. No cards retired. No <span class="pill">candidate_intent</span> added or dropped. Board: 44 cards (8 candidate_intent + 36 watch), still above the 8&ndash;12 target; retiring older watch cards is left for Tongli.</div>
+
+  <section>
+    <h2>1 · AutoPILOT: the real-time gap is in how the harness turns a call into action over time</h2>
+    <p><span class="pill watch">watch</span> <a href="https://arxiv.org/abs/2611.28202" rel="noopener noreferrer">arXiv:2611.28202</a> (submitted 20 Nov 2026, v2 24 Nov; Zhao, Wang, Yang, Yao et al.). The authors argue that multimodal models can play well when the game waits for them, but often fail when it keeps running, and that much of that gap is in the harness. Existing designs such as VISTA still turn each model call into at most one action, so the agent acts only as often as the model thinks. AutoPILOT changes the output side: in each call the model can send a primitive action, start an open-loop macro, or write a closed-loop controller that keeps playing from the screen until it hands control back. To measure this, they build AFK-Bench, 120 diverse browser games grouped by how they respond to inaction and playable in real time or with the clock paused. With GPT-6.1 Sol under the same budgets, they report 68.6% real-time success against 38.3% for VISTA, and on GameWorld AutoPILOT keeps 80.0% in real time while VISTA drops from 84.1% to 42.9%. They also report that the gains hold across closed and open-source models, and that AutoPILOT reaches VISTA&rsquo;s final success rate at a fifth of its API cost. Project page: <a href="https://autopilot-harness.github.io/" rel="noopener noreferrer">autopilot-harness.github.io</a>.</p>
+    <p><strong>For CR:</strong> CR already faces the paused-versus-real-time gap (see the Gym-Anything-RT card). A harness that can keep legally acting between sparse model calls, and that is scored on the same games with the clock running and paused, is directly about how a <code>decision_point</code> should control the engine while the world moves.</p>
+    <p><strong>Suggested next step:</strong> On one real-time CR or browser-game eval, compare a one-action-per-call baseline with a legal macro or short closed-loop controller, and report both the paused and the clock-running scores, plus how often control returns to the model.</p>
+  </section>
+  <section>
+    <h2>2 · GLiDE: a calibrated typed chooser, so a confidence threshold can defer</h2>
+    <p><span class="pill watch">watch</span> <a href="https://arxiv.org/abs/2611.26509" rel="noopener noreferrer">arXiv:2611.26509</a> (submitted 19 Nov 2026, v2 21 Nov; Allahyar, White, Atreja, Hurn-Maloney, Zaratiana). This paper was submitted on 19 Nov and was not on the 20 Nov board. GLiDE is a family of decision models (0.4B to 27B) that score candidate answers in one forward pass by distilling reasoning teachers, and that remove causal masking from full-attention layers so context, question and candidates interact bidirectionally. On the Hugging Face Decision Index, the authors report that each of the five GLiDE models outscores every alternative of equal or smaller size. GLiDE V1.2 (27B) ranks first on edition 0.4.1 (22 October 2026) with a hidden-set score of 71.52, 2.0% calibration error and 92.9&nbsp;ms median latency on one GPU, and shares first place on all three versions of the Artificial Analysis Decision Index; both boards are run by their maintainers on closed test sets. With checkpoint averaging and recurrent depth, they report 73.37. In the paper HTML, a post-hoc confidence policy (not a learned abstain option) keeps 56% of answers at a 0.9 threshold with 97.4% accuracy on the board&rsquo;s calibration sample, versus 81.5% accuracy when every answer is accepted.</p>
+    <p><strong>For CR:</strong> This is a Jev-class typed chooser with a measured calibration error and a documented defer-by-threshold rule. CR&rsquo;s confidence-gated <code>legal_actions</code> path needs exactly that: act only when the score is high enough, and treat deferral as a caller policy, not as a silent default move.</p>
+    <p><strong>Suggested next step:</strong> On one CR typed-choice eval, plot accuracy against coverage as the confidence threshold rises, and count deferred cases separately from chosen no-ops, rather than collapsing them into a default action.</p>
+  </section>
+  <section>
+    <h2>3 · ShellBench: the model moved the score more than the harness, and the leaders were close</h2>
+    <p><span class="pill watch">watch</span> <a href="https://arxiv.org/abs/2611.32946" rel="noopener noreferrer">arXiv:2611.32946</a> (submitted 24 Nov 2026; Koc, Washikar, Venkataraman et al.). ShellBench is 100 day-to-day tasks drawn from more than 10 million user requests, each set in a realistic workspace with messy files and competing data sources, and graded for both correctness and safety. The authors evaluate 12 models across 5 agent harnesses at 3 reasoning levels, for a total of 53,100 rollouts, 20% of which are on tasks designated for public release. They report that model choice impacts performance more than harness choice, but that the three leading models differ by only 1.1 percentage points: GPT-6 Astra led at 62.5% of attempts, while GPT-6.1 Sol passed 61.4% at about one-sixth of Astra&rsquo;s estimated token cost per attempt. Harness choice had little effect on performance or safety, with all harnesses scoring between 42.9 (Claude Code) and 45.2 (OpenClaw) for pass@1. Most of the rollouts are not on the public task split.</p>
+    <p><strong>For CR:</strong> When comparing CR or fleet harnesses, a small harness gap can be real and still much smaller than the model gap. A 1.1-point lead among front-runners should not be read as a large capability jump, and a result that averages over mostly unreleased tasks should be labeled that way.</p>
+    <p><strong>Suggested next step:</strong> When a CR harness comparison is quoted, report the model gap and the harness gap on the same tasks, and say whether the number is from a public split or from a larger private set.</p>
+  </section>
+  <section>
+    <h2>4 · TransHarness: evolve interventions that transfer, not ones that overfit the evolution set</h2>
+    <p><span class="pill watch">watch</span> <a href="https://arxiv.org/abs/2611.33757" rel="noopener noreferrer">arXiv:2611.33757</a> (submitted 25 Nov 2026; Xia, Wang, Tong, Liu, Lian, Huang, Liu, Wei, Wang). The authors argue that harness evolution can improve coding agents without updating model weights, but that existing methods can overfit their evolution benchmarks and fail to carry gains to new tasks. TransHarness evolves intervention policies from same-task success&ndash;failure contrasts: each policy pairs an execution-context trigger with diagnostic guidance, and cross-task replay plus independent semantic selection keep only policies that intervene selectively and ground corrections in current-task evidence. With 300 source trajectories from outside the test distribution, they report state-of-the-art scores of 76.4% on DeepSWE v1.1 and 95.5% on Terminal-Bench 2.1, 2.4 and 5.6 points above the strongest baseline model, GPT-6 Astra. In the paper HTML, the paired gains of the two highlighted configurations over their respective base harnesses have 95% confidence intervals of [&minus;2.4, 8.8] and [&minus;1.1, 12.4] points, which include zero.</p>
+    <p><strong>For CR:</strong> The 18 Nov self-improving-harness card already warned against an ungated rewrite. This paper adds the next failure mode: an evolution loop can look strong on its own benchmark and fail on a new one. A CR harness revision should be accepted only when it helps on a held-out distribution, not just on the tasks that produced the patch, and a gain whose interval includes zero should not be treated as settled.</p>
+    <p><strong>Suggested next step:</strong> If a CR harness patch is proposed from a set of failed runs, replay it on a held-out task set before accepting it, and report the paired interval against the incumbent, not only the headline point estimate.</p>
+  </section>
+  <section>
+    <h2>5 · Schedule, Rank, Profile: spend matches where the ranking is still uncertain</h2>
+    <p><span class="pill watch">watch</span> <a href="https://arxiv.org/abs/2611.28368" rel="noopener noreferrer">arXiv:2611.28368</a> (submitted 20 Nov 2026; Plomecka, Yan, Sterling, Lipovetz et al.). A one-time game benchmark goes stale as models, prompts, environments and evaluation policies change, and a full round-robin scales poorly while outcomes live on incompatible per-game scales. The authors present a continuous-evaluation framework with three coupled parts: an adaptive scheduler that maps pairwise Bradley&ndash;Terry uncertainty to reduced per-pair match targets; a Unified Leaderboard that reduces heterogeneous outcomes to pairwise evidence and fits a game-balanced Bradley&ndash;Terry model with bootstrap intervals, so high-throughput games cannot dominate the aggregate ranking; and a skill-profile method that scores each game along diverse skill dimensions, making suite coverage explicit. They evaluate the design on a ten-game suite spanning perfect-information board games, imperfect-information games, and social or language settings. As deployed, the scheduler saved 61.7% of episodes; the authors note that it counted each episode in the two team games as four records, overstating those games&rsquo; savings, and that the other eight games save 61.9%.</p>
+    <p><strong>For CR:</strong> CR and Game Arena-style leaderboards get expensive and go stale if every model pair plays a full round-robin. An uncertainty-aware schedule, a ranking that does not let one fast game dominate, and an explicit skill profile for which games are in the suite are eval-design choices CR can reuse, including the authors&rsquo; own caveat about how team-game episodes were counted.</p>
+    <p><strong>Suggested next step:</strong> For a CR multi-game comparison, replace a fixed round-robin with an uncertainty-based match budget and report both the game-balanced ranking and the per-game profile, with a note on how multi-seat episodes are counted.</p>
+  </section>
+
+  <section>
+    <h2>Also seen (not carded)</h2>
+    <ul>
+      <li><a href="https://arxiv.org/abs/2611.29062" rel="noopener noreferrer">HyperHarness</a> (submitted 21 Nov 2026): learns a shared history-to-harness generator that writes user-specific retrieval and guidance code, then freezes it so a new user gets a harness in one pass. Reported highest aggregate score in seven of nine settings across three memory benchmarks and three answering models, and a large cut in answer-time tokens versus long-context prompting. Adjacent to self-improving harness work, but the setting is personalization rather than legal-action control.</li>
+      <li><a href="https://arxiv.org/abs/2611.31974" rel="noopener noreferrer">Coding4Games</a> (submitted 24 Nov 2026): asks whether a coding agent can, from play in a sandbox, write a standalone program that then plays without further language-model calls. Across 15 modern games, the best program per game outscores the strongest GUI baseline on 13 and ties it on one; a human player still outscores all agents on 10 games. Related to AutoPILOT&rsquo;s compile-a-controller idea, but the eval is development-then-frozen-test rather than a live harness.</li>
+      <li><a href="https://arxiv.org/abs/2611.28671" rel="noopener noreferrer">MASSys / The Evaluation Substrate Matters</a> (submitted 21 Nov 2026): the same multi-agent workflow can change rank when the serving substrate or load changes, even with models, prompts and tasks fixed. In a diagnostic, Star falls from first to fourth in mean-latency rank under KV-cache pressure, while Chain rises from fourth to first; quality among finished outputs can look stable while effective quality over submitted jobs falls because fewer results are delivered. Important for how any CR leaderboard is hosted, but not a game or typed-choice method.</li>
+      <li><a href="https://arxiv.org/abs/2611.31201" rel="noopener noreferrer">Embo-Harness</a> (submitted 23 Nov 2026) and <a href="https://arxiv.org/abs/2611.34778" rel="noopener noreferrer">Toward Agentic Robotics / X-Harness</a> (submitted 25 Nov 2026): large harness-design studies for robot-use agents. On-theme for harness ablations, but the action interface is robotics rather than CR legal actions, so they are not carded here.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Intent shortlist (human gate)</h2>
+    <ol>
+      <li>Open intent candidates (unchanged): <strong>xiangqibench-closed-loop</strong>, <strong>game-arena-kaggle-harness</strong>, <strong>reflex-jev-selective-control</strong>, <strong>action-class-calibration-gar</strong>, <strong>jev-gameplay-decision-router</strong>, <strong>autoharness-textarena</strong>, <strong>ptcg-bench-harness-ablation</strong>, <strong>adversarial-review-dual-lgtm</strong>.</li>
+    </ol>
+    <p>Full card set: <a href="/research/CR-harness/field-brief/">/research/CR-harness/field-brief/</a> · JSON: <a href="/research/CR-harness/field-brief/entries.json">entries.json</a>.</p>
+  </section>
+</main>
+
+
+<footer>
+  <div class="shell">
+    Field Brief · 2026-11-27 · Tongli Zhou ·
+    <a href="/research/CR-harness/field-brief/">Scout index</a> ·
+    <a href="2026-11-20.html">Previous brief</a> ·
+    <a href="/research/CR-harness/">CR-Harness</a> ·
+    <a href="/research/">Hub</a>
+  </div>
+</footer>
+</body>
+</html>

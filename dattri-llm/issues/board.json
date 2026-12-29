@@ -1,0 +1,209 @@
+{
+  "title": "Dattri-llm wrap-up board",
+  "blurb": "Hub-local tracker for TRAIS-Lab/dattri-llm wrap-up. Never create GitHub issues from this board. Round-2 dual-LGTM (Opus + Astra) applied at tip a5c08fc; live board.json is landed by Manage Bot from board.proposed.json drafts only. Round-3 paper-consistency dual-LGTM (r3-paper) applied at the same tip: 13 agreed items on H6/H8/new H9. Round-4 library-readability dual-LGTM (r4-readability) at tip 7f967a5 (dev): 13 agreed items on new H10\u2013H14.",
+  "sourceRepo": "TRAIS-Lab/dattri-llm",
+  "sourceRepoPrivate": false,
+  "sourceRepoUrl": "https://github.com/TRAIS-Lab/dattri-llm",
+  "hubLocalOnly": true,
+  "neverCreateGitHubIssues": true,
+  "updatedAt": "2026-09-26 ~16:35 ET",
+  "tipSha": "7f967a591c4539d6c5181b7af2921919d719bbc5",
+  "openIssues": [
+    {
+      "number": "H1",
+      "state": "open",
+      "author": "TonyZhou05",
+      "html_url": null,
+      "labels": [
+        "hub-only",
+        "wrap-up",
+        "agreed"
+      ],
+      "title": "Polish README and installation docs for the final public handoff",
+      "notes": "Round-2 dual-YES (tip a5c08fc): R2-1=C1 OPEN \u2014 swap README hero (lines ~33/50/144) from dattri.task + functional_call to dattri_llm.task (model, batch) for DDP/FSDP. R2-3=C2 PARTIAL \u2014 document pyproject extras trl / olmo / dev (and attribution) beyond [transformers] in the install block. R2-4=C3 OPEN \u2014 surface HF Llama/Qwen RMSNorm recipe (layer_types + rms_norm_module_kwargs / variance_epsilon) from config.py / examples/projection into a README subsection. Prior R1 C1\u2013C3 agreed framing retained; statuses unchanged (OPEN/PARTIAL/OPEN)."
+    },
+    {
+      "number": "H2",
+      "state": "open",
+      "author": "TonyZhou05",
+      "html_url": null,
+      "labels": [
+        "hub-only",
+        "wrap-up",
+        "agreed"
+      ],
+      "title": "Run a release checklist against supported examples and trainer wrappers",
+      "notes": "Round-2 dual-YES elevates former C6: R2-19 \u2014 add compact runnable examples for LESS / AdamW-influence / DVEmb / EK-FAC (APIs+tests exist; examples/ is TracIn-heavy). R2-24 \u2014 include token_attribution.py in examples_test / CI (tiny-gpt2 path). Still check representative TracIn/K-FAC paths, Hugging Face Trainer / OLMo notes, and known environment assumptions. R1 C6 was deferred (not dual-agreed); R2-19 is now dual-YES \u2014 treat as agreed wrap-up work, not a TRAIS-Lab GitHub issue."
+    },
+    {
+      "number": "H3",
+      "state": "open",
+      "author": "TonyZhou05",
+      "html_url": null,
+      "labels": [
+        "hub-only",
+        "wrap-up",
+        "agreed",
+        "reversed-r1"
+      ],
+      "title": "Document live-path dependency honesty and keep examples maintainable",
+      "notes": "H3/C5 REVERSE (critical): Round-1 dual-YES on C5 claimed attribution_on_the_fly is torch-only and that examples README wrongly required transformers. Round-2 R2-2 is BOTH-NO (Opus NO / Astra NO) at tip a5c08fc \u2014 transformers is hard-required via dattri_llm streaming.py (~line 670) unconditional import; the prior torch-only / C5-agreed framing is refuted. Do NOT treat C5 as agreed. Round-2 dual-YES replacement: R2-25 \u2014 document clearly that live GradientStreamer requires transformers; root README Compatibility understates TRL (lists HF Trainer + OLMo; TRL appears only later). Capture/disk path may stay torch-core; live LLM attribute() path must declare transformers (+ TRL/OLMo as applicable). Also continue auditing examples for current imports, small-model smoke tests, and an explicit wrap-up maintenance boundary \u2014 without reopening the false C5 torch-only claim."
+    },
+    {
+      "number": "H4",
+      "state": "open",
+      "author": "TonyZhou05",
+      "html_url": null,
+      "labels": [
+        "hub-only",
+        "wrap-up",
+        "agreed"
+      ],
+      "title": "Record final attribution-method and compatibility notes for archival use",
+      "notes": "R1 C4 DONE on tip a5c08fc: OptimizerStateCallback (+ ParameterSnapshotCallback, KroneckerCovarianceCallback) eager-exported; README Capture requirements table documents LESS/AdamW/DVEmb/KFAC. Round-2 dual-YES add-on: R2-18 \u2014 TrajectoryAttributor / ReplayGradientSource / TrajectorySnapshots are documented extension bases but unexported at package levels; export or document the extension surface. Keep capturing supported algorithms, layer coverage, distributed-training status, and limitations without opening a GitHub issue."
+    },
+    {
+      "number": "H5",
+      "state": "open",
+      "author": "TonyZhou05",
+      "html_url": null,
+      "labels": [
+        "hub-only",
+        "wrap-up",
+        "agreed",
+        "paper"
+      ],
+      "title": "Camera-ready paper copyedit and claim/number consistency",
+      "notes": "Round-2 dual-YES (tip a5c08fc): R2-5 (W1) abstract 'and and'; R2-6 (I1) reconcile curvature speedup 1.3\u20132.5\u00d7 abstract vs 1.4\u20133.1\u00d7 body / Table-9 prose; R2-7 (I2) clarify or fix 'gradient similarity at parity' vs GradDot 2.7\u20133.4\u00d7 / 1.4\u20138.9\u00d7; R2-8 (W2) introduct / motivates / 'Eq. equation N' / 'the the'; R2-27 invasive-capture naming 'invasive linear io' vs code invasive_linear_io. Hub-local paper edits only; no TRAIS-Lab issues."
+    },
+    {
+      "number": "H6",
+      "state": "open",
+      "author": "TonyZhou05",
+      "html_url": null,
+      "labels": [
+        "hub-only",
+        "wrap-up",
+        "agreed",
+        "paper",
+        "r3-paper"
+      ],
+      "title": "Align paper method naming and coverage with shipped attributors",
+      "notes": "Round-2 dual-YES: R2-9 (I3) GradDot paper/tables vs tracin.py algorithm label never emitting 'GradDot' \u2014 prefer documented alias; R2-10 (N1) paper 'subclass Attributor' vs public ABC BaseAttributor \u2014 one-token rename or README Attributor-family note; R2-11 (S1) Fig.1 strip omits LESS/AdamW-influence that README ships and \u00a74.2 evaluates; R2-26 \u00a73.1 five-family list under-claims vs \u00a74.2 / README (same LESS/AdamW-influence gap). Caption/footnote or one-line list edits. Round-3 paper-consistency dual-YES (tip a5c08fc, manuscript edits only): R3-4 \u2014 abstract implies token-level scores for trajectory methods too; attribution_granularity exists only on inner-product/K-FAC/LESS attributors (base.py:800), not DVEmb/AdamW-influence \u2014 scope the token clause. R3-8 \u2014 'Pythia-0.5B' in B.3\u2013B.6 is EleutherAI/pythia-410m (benchmark utils/models.py:24) \u2014 name the released checkpoint."
+    },
+    {
+      "number": "H7",
+      "state": "open",
+      "author": "TonyZhou05",
+      "html_url": null,
+      "labels": [
+        "hub-only",
+        "wrap-up",
+        "agreed"
+      ],
+      "title": "Surface FLOP-aware routing and a minimal API docs index",
+      "notes": "Round-2 dual-YES: R2-12 (G2) routing is a pillar claim but only one README sentence + docstring; score-time pin lives as adaptive internals \u2014 add a short how-to-inspect/force-route subsection pointing at maybe_use_materialized_* / should_materialize. R2-13 (S2) no docs/ or mkdocs.yml at tip while ruff still excludes docs/; add a minimal API index (README section or thin docs/) for HookManager / Attributor family / callbacks / streamer."
+    },
+    {
+      "number": "H8",
+      "state": "open",
+      "author": "TonyZhou05",
+      "html_url": null,
+      "labels": [
+        "hub-only",
+        "wrap-up",
+        "agreed",
+        "repro",
+        "r3-paper"
+      ],
+      "title": "Align OLMo/fidelity/hardware notes and add a paper-table runbook",
+      "notes": "Round-2 dual-YES: R2-17 \u2014 olmo extra pins ai2-olmo while fidelity/README needs ai2-olmo-core 2.6.0 (paper credits OLMo-core); reconcile pins/docs. R2-20 \u2014 fidelity README ladder (Qwen 0.5/3B, OLMo-2-1B) exceeds paper \u00a74.2 trio; label extras as extended / not in paper. R2-21 \u2014 Table 10/B.6 one L40S (48GB) vs capture/README one A40 for same experiment; align hardware claims. R2-28 \u2014 no figure/table\u2192command mapping; add a centralized reproduction runbook (med risk acceptable as docs). Round-3 paper-consistency dual-YES (manuscript edits only): R3-1 \u2014 B.2 OLMo-3-7B dattri EK-FAC query chunk is 4 in fidelity.py:63, paper says 8. R3-2 \u2014 Table 7 gives limiting resources for OLMo-3-7B MAGIC/SOURCE/full AdamW-influence/Bergson EK-FAC, but fidelity README:70-73 and olmo_attribution say those are not run \u2014 relabel 'not run'. R3-5 \u2014 \u00a73.3 says OLMo is instrumented via trainer.train(); both OLMo paths call fit() (olmo_trainer.py:130, olmocore.py:445) (prior R2-16, corrected). R3-7 \u2014 B.3/B.4/B.6 + Table 9/10/Fig.6 say fp32 but every benchmark/capture adapter enables TF32 matmuls. R3-10 \u2014 state benchmark time limits (3600 s throughput, 1800 s Kronfluence scaling), treat dashes as OOM-or-timeout, note 4-query sharded 72B/110B GradDot cells in Table 6."
+    },
+    {
+      "number": "H9",
+      "state": "open",
+      "author": "TonyZhou05",
+      "html_url": null,
+      "labels": [
+        "hub-only",
+        "wrap-up",
+        "agreed",
+        "paper",
+        "r3-paper"
+      ],
+      "title": "Align Fig. 1 and Appendix A design claims with the shipped capture/projection/optimizer code",
+      "notes": "Round-3 paper-consistency dual-YES (Opus + Astra, tip a5c08fc; manuscript edits only, no code change): R3-6 \u2014 Fig. 1/\u00a73.1 dependency tier: torch is the only hard dep, dattri is an optional projector backend (pyproject.toml:13-23, projection.py:139) and the live GradientStreamer needs Transformers (streaming.py:670) (prior R2-25, paper-side). R3-11 \u2014 A.3 optimizer coverage: supported set is SGD/Adam/AdamW/Adamax/NAdam/RAdam/RMSprop/Adagrad/Adadelta/Lion (ops/optimizer.py:31-42); Rprop/ASGD raise. R3-12 \u2014 A.4 capture-time storage rule applies only with capture_style='auto' (one manager-level setting, default 'factorized'; hooks/config.py:309). R3-13 \u2014 A.5 selection is by explicit name map, regex, or REGISTER_ALL; layer_types only relabels (config.py:66-143). R3-14 \u2014 A.2 norm layers may use dense projection OR the random mask (config.py:240-243). R3-15 \u2014 A.2 seed comparability holds per device type; CPU vs CUDA projectors differ and SJLT/GraSS are CUDA-only (config.py:250-256). Splits not landed: R3-3, R3-9, R3-16, R3-17 (see merged-dual-lgtm-round3.md). Hub-local only; never a TRAIS-Lab issue."
+    },
+    {
+      "number": "H10",
+      "state": "open",
+      "author": "TonyZhou05",
+      "html_url": null,
+      "labels": [
+        "hub-only",
+        "wrap-up",
+        "agreed",
+        "r4-readability"
+      ],
+      "title": "Pin the lint toolchain outside CI (ruff version, dev extra, pre-commit)",
+      "notes": "Round-4 library-readability dual-YES (Opus + Astra, tip 7f967a5; blind gate real + industry_norm + not_taste). R4-1 [lint-format, med/S] \u2014 ruff==0.15.20 is pinned only in lint.yml:35; the dev extra (pyproject.toml:35-42) has no ruff, Makefile:11 runs an unpinned ruff on narrower paths, there is no pre-commit, and CLAUDE.md:85-86 wrongly says CI runs `make check`. Latest ruff 0.16.9 reports 115 errors (RUF105/RUF201) where 0.15.20 is clean. Fix: add ruff==0.15.20 to the dev extra, set [tool.ruff] required-version = \"==0.15.20\", add .pre-commit-config.yaml (astral-sh/ruff-pre-commit v0.15.20, ruff + ruff-format), align `make check` with CI's `ruff check .` / `ruff format --check .`, and correct CLAUDE.md. Splits not landed: R4-10 (layer_name\u2192layer_names), R4-13 (module size/complexity scoping), R4-14 (utils module_kwargs exports) \u2014 see merged-dual-lgtm-round4.md. Hub-local only; never a TRAIS-Lab issue."
+    },
+    {
+      "number": "H11",
+      "state": "open",
+      "author": "TonyZhou05",
+      "html_url": null,
+      "labels": [
+        "hub-only",
+        "wrap-up",
+        "agreed",
+        "r4-readability"
+      ],
+      "title": "Complete Google docstring sections and typed public API (Args/Returns/Raises, Literal, py.typed)",
+      "notes": "Round-4 library-readability dual-YES (Opus + Astra, tip 7f967a5; blind gate real + industry_norm + not_taste). R4-2 [med/L] \u2014 Args: present on 97/297 public callables with params, Returns missing on 278, Raises on 20/78; DOC201/DOC501 ignored (pyproject.toml:77-78), darglint strictness=long and run only on PR comment. Fix: add sections to everything reachable from the __all__ lists first, re-enable DOC201/DOC501 (or scope them per-file), and replace darglint with ruff pydoclint rules. R4-3 [low/M] \u2014 47 enumerated options typed as bare str (base.py:710, config.py:309, adamw_influence.py:231\u2026). Fix: Literal aliases (AttributionGranularity, LossReduction, CaptureStyle, HessianMode, Propagation, CacheResidency) next to gradient.py:15-16. R4-4 [med/S] \u2014 no py.typed although return annotations cover 426/426. Fix: add dattri_llm/py.typed plus [tool.setuptools.package-data] dattri_llm = [\"py.typed\"]. Splits not landed: R4-10 (layer_name\u2192layer_names), R4-13 (module size/complexity scoping), R4-14 (utils module_kwargs exports) \u2014 see merged-dual-lgtm-round4.md. Hub-local only; never a TRAIS-Lab issue."
+    },
+    {
+      "number": "H12",
+      "state": "open",
+      "author": "TonyZhou05",
+      "html_url": null,
+      "labels": [
+        "hub-only",
+        "wrap-up",
+        "agreed",
+        "r4-readability"
+      ],
+      "title": "Make the public API surface explicit (typed lazy exports, private helpers, examples use top-level imports)",
+      "notes": "Round-4 library-readability dual-YES (Opus + Astra, tip 7f967a5; blind gate real + industry_norm + not_taste). R4-5 [med/S] \u2014 14 lazily exported names (__init__.py:42-57) resolve via `__getattr__ -> object` (:95-99), so they are invisible to type checkers. Fix: add an `if TYPE_CHECKING:` import block and cache the value in globals(). R4-15 [low/S] \u2014 no implementation module defines __all__, and internal helpers have public names (streaming.py:1076 autocast_for, :1087 move_batch, datasets.py:29 identity_collate). Fix: underscore-prefix them or add module __all__. R4-16 [low/S] \u2014 all 11 example scripts use sys.path.insert (e.g. attribution_from_disk.py:11) and deep imports (:17,:21) instead of the README's `from dattri_llm import \u2026`. Fix: switch to top-level imports and drop the sys.path hack (examples_test.yml already pip-installs). Overlaps H3 (examples) only on the import-style angle. Splits not landed: R4-10 (layer_name\u2192layer_names), R4-13 (module size/complexity scoping), R4-14 (utils module_kwargs exports) \u2014 see merged-dual-lgtm-round4.md. Hub-local only; never a TRAIS-Lab issue."
+    },
+    {
+      "number": "H13",
+      "state": "open",
+      "author": "TonyZhou05",
+      "html_url": null,
+      "labels": [
+        "hub-only",
+        "wrap-up",
+        "agreed",
+        "r4-readability"
+      ],
+      "title": "Packaging hygiene: declare tqdm, complete pyproject metadata, single-source version, add CONTRIBUTING/CHANGELOG",
+      "notes": "Round-4 library-readability dual-YES (Opus + Astra, tip 7f967a5; blind gate real + industry_norm + not_taste). R4-6 [med/S] \u2014 tqdm is imported at module level (datasets.py:16, trajectory.py:33; reached by every attributor via streaming.py/kronecker.py) but pyproject.toml:13-15 declares only torch. Fix: add tqdm>=4 to dependencies (overlaps H3 dependency honesty). R4-7 [low/S] \u2014 [project] (pyproject.toml:6-15) has no readme, authors, urls, classifiers or keywords. Fix: add readme=\"README.md\", authors, [project.urls], Python-version/Typing :: Typed/Topic classifiers, and no License :: classifier (PEP 639). R4-8 [low/S] \u2014 version is hardcoded in both pyproject.toml:8 and __init__.py:38. Fix: importlib.metadata.version(\"dattri-llm\") or setuptools dynamic version. R4-9 [low/S] \u2014 no CONTRIBUTING/CHANGELOG, so the dev workflow lives only in CLAUDE.md:40-49,83-90. Fix: add CONTRIBUTING.md (linked from README) and a Keep-a-Changelog CHANGELOG.md starting at 0.1.0. Splits not landed: R4-10 (layer_name\u2192layer_names), R4-13 (module size/complexity scoping), R4-14 (utils module_kwargs exports) \u2014 see merged-dual-lgtm-round4.md. Hub-local only; never a TRAIS-Lab issue."
+    },
+    {
+      "number": "H14",
+      "state": "open",
+      "author": "TonyZhou05",
+      "html_url": null,
+      "labels": [
+        "hub-only",
+        "wrap-up",
+        "agreed",
+        "r4-readability"
+      ],
+      "title": "Remove small duplication: contextlib.nullcontext and named default constants",
+      "notes": "Round-4 library-readability dual-YES (Opus + Astra, tip 7f967a5; blind gate real + industry_norm + not_taste). R4-11 [low/S] \u2014 dvemb.py:121-126 hand-rolls `_null_context` (noqa N801) for one use at :678, while streaming.py:1082 already uses contextlib.nullcontext. Fix: delete it and use contextlib.nullcontext(). R4-12 [low/S] \u2014 damping 1e-3 is repeated at kronecker.py:198,1004,1105,1276 and 4096 at :200,910,1006,1110,1279, with inline epsilons at tracin.py:107,125, less.py:69 and optimizer.py:111-112. Fix: DEFAULT_DAMPING, DEFAULT_DIRECT_FIM_MAX_PARAMS, _COSINE_EPS, _NADAM_DECAY_BASE constants. Splits not landed: R4-10 (layer_name\u2192layer_names), R4-13 (module size/complexity scoping), R4-14 (utils module_kwargs exports) \u2014 see merged-dual-lgtm-round4.md. Hub-local only; never a TRAIS-Lab issue."
+    }
+  ],
+  "openPullRequests": []
+}

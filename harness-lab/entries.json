@@ -1,0 +1,1828 @@
+{
+  "updatedAt": "2026-12-25T21:35:33Z",
+  "title": "Harness Lab",
+  "blurb": "Curated tips and methods that make this Field Brief / EM fleet stronger \u2014 Grok bots, Mac CLIs, vault, routines, and launch standards. Keep only what we can apply; not generic AI news.",
+  "entries": [
+    {
+      "id": "usage-routine-proxy-still-paused-stale-miss-watch-cron-2026-12-25",
+      "date": "2026-12-25",
+      "displayDate": "Dec 25, 2026",
+      "title": "Usage dashboard routine-fire PROXY still labels the standing Manage routines as paused, and still uses an old Field Brief miss-watch cron",
+      "href": "https://tonyzhou05.github.io/research/usage/",
+      "why": "Usage PROXY honesty. The local dashboard collected 2026-12-25 10:42:09 EST still says PROXY estimated fires/week 47.0, not dollars, not tokens, routines paused, and marks each of the four standing Manage routine rows paused. Those statuses and the miss-watch cron are hardcoded in usage-dashboard/collect_and_build.py. The four routines are enabled. The miss-watch row still uses cron 50 0,6,12,18 * * * (28 fires/week), while the live Field Brief daily miss-watch is weekdays at 11:36 AM (36 11 * * 1-5), so the 47.0 total is the old four-routine math. Next step: update that hardcoded table status and miss-watch cron to the live schedule before treating the PROXY total as current.",
+      "source": "packs/2026-12-25-web-harness-lab-pack.md",
+      "tags": [
+        "usage",
+        "PROXY",
+        "routines",
+        "honesty"
+      ],
+      "appliedToPlaybook": false
+    },
+    {
+      "id": "claude-p-structured-output-missing-bg-later-turn-2026-12-24",
+      "date": "2026-12-24",
+      "displayDate": "Dec 24, 2026",
+      "title": "Claude Code 2.1.353: structured_output missing from claude -p --json-schema when background work started a later turn",
+      "href": "https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md",
+      "why": "Parsers of claude -p --output-format json --json-schema could miss structured_output when background work or another session's message started a later turn. 2.1.353 also adds earlier_results (answers of earlier turns) to claude -p JSON output. Upgrade-gated.",
+      "source": "packs/2026-12-24-web-harness-lab-pack",
+      "tags": [
+        "Claude Code",
+        "claude -p",
+        "json-schema",
+        "structured output",
+        "upgrade"
+      ],
+      "appliedToPlaybook": false
+    },
+    {
+      "id": "claude-p-result-truncated-or-empty-thinking-2026-12-24",
+      "date": "2026-12-24",
+      "displayDate": "Dec 24, 2026",
+      "title": "Claude Code 2.1.352: claude -p results held only the last part of the answer, or nothing when the reply ends in thinking",
+      "href": "https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md",
+      "why": "Routines that read the printed claude -p result as proof of done could get a truncated or empty answer (anthropics/claude-code#117290, #117229). Check the saved transcript before trusting a short -p output. Seat 2.1.221, so upgrade-gated.",
+      "source": "packs/2026-12-24-web-harness-lab-pack",
+      "tags": [
+        "Claude Code",
+        "claude -p",
+        "result",
+        "proof",
+        "upgrade"
+      ],
+      "appliedToPlaybook": false
+    },
+    {
+      "id": "claude-p-exit-before-bg-subagent-report-2026-12-24",
+      "date": "2026-12-24",
+      "displayDate": "Dec 24, 2026",
+      "title": "Claude Code 2.1.354: claude -p sometimes exited before a background subagent reported back",
+      "href": "https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md",
+      "why": "Scripted claude -p kicks (collect, EM review seats) that hand work to background subagents could exit before the subagent reported back, when its Monitor or background command ended or a message arrived just as it finished, losing the result a watchdog or reviewer would read. Mac seat is still 2.1.221, so upgrade-gated.",
+      "source": "packs/2026-12-24-web-harness-lab-pack",
+      "tags": [
+        "Claude Code",
+        "claude -p",
+        "background",
+        "subagent",
+        "watchdog",
+        "upgrade"
+      ],
+      "appliedToPlaybook": false
+    },
+    {
+      "id": "claude-resume-no-rerun-after-crash-2026-12-17",
+      "date": "2026-12-17",
+      "displayDate": "Dec 17, 2026",
+      "title": "Claude Code 2.1.349: a resumed session no longer re-runs a command or edit that may already have run",
+      "href": "https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md",
+      "why": "Changelog 2.1.349 says a resumed session sometimes ran a command or edit again after Claude Code was killed or crashed mid-reply; Claude is now told that it may have run already. Relevant to Mac CLI jobs that resume after a crash. Mac is still 2.1.221, so upgrade-gated.",
+      "source": "packs/2026-12-17-web-harness-lab-pack.md",
+      "tags": [
+        "Claude Code",
+        "resume",
+        "crash",
+        "upgrade"
+      ],
+      "appliedToPlaybook": false
+    },
+    {
+      "id": "claude-clamshell-wake-repeat-request-2026-12-17",
+      "date": "2026-12-17",
+      "displayDate": "Dec 17, 2026",
+      "title": "Claude Code 2.1.349: clamshell Mac no longer resends the same long request on each short wake",
+      "href": "https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md",
+      "why": "macOS fix: a MacBook with its lid closed sent the same long request again at each short wake, which used up usage overnight and then failed the turn. This Mac runs in clamshell. Mac seat is still 2.1.221, so upgrade-gated.",
+      "source": "packs/2026-12-17-web-harness-lab-pack.md",
+      "tags": [
+        "Claude Code",
+        "macOS",
+        "clamshell",
+        "usage",
+        "upgrade"
+      ],
+      "appliedToPlaybook": false
+    },
+    {
+      "id": "codex-exec-json-tool-hook-subagent-2026-12-16",
+      "date": "2026-12-16",
+      "displayDate": "Dec 16, 2026",
+      "title": "Codex 0.178.0: codex exec --json reports more tool/hook/subagent activity and labels warnings",
+      "href": "https://github.com/openai/codex/releases/tag/rust-v0.178.0",
+      "why": "Routines and watchdogs that parse codex exec --json get previously missing tool calls, hook prompts, and subagent activity, plus labeled warnings vs errors. /status also warns at 70%/85% of spending limits. Mac is still codex-cli 0.156.1, so upgrade-gated \u2014 same \u00a78 Seat version bucket as the 12-12 interrupt card; nothing changes on the seat today.",
+      "source": "packs/2026-12-16-web-harness-lab-pack.md",
+      "tags": [
+        "Codex",
+        "codex exec",
+        "JSON",
+        "watchdog",
+        "upgrade"
+      ],
+      "appliedToPlaybook": false
+    },
+    {
+      "id": "claude-p-restore-config-from-backup-2026-12-16",
+      "date": "2026-12-16",
+      "displayDate": "Dec 16, 2026",
+      "title": "Claude Code 2.1.348: claude -p can restore a damaged ~/.claude.json from backup",
+      "href": "https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md",
+      "why": "With CLAUDE_CODE_RESTORE_CONFIG_FROM_BACKUP set, claude -p restores a damaged ~/.claude.json from its newest good backup instead of exiting. Also warns on stderr when a managed hook could not run but the turn continues. Useful for Mac CLI seat honesty after upgrade past 2.1.221; seat remains 2.1.221 today.",
+      "source": "packs/2026-12-16-web-harness-lab-pack.md",
+      "tags": [
+        "Claude Code",
+        "claude -p",
+        "config restore",
+        "hooks",
+        "upgrade"
+      ],
+      "appliedToPlaybook": false
+    },
+    {
+      "id": "codex-exec-interrupt-blocked-pipe-unix-2026-12-12",
+      "date": "2026-12-12",
+      "displayDate": "Dec 12, 2026",
+      "title": "Codex 0.175.0: local codex exec on Unix can be interrupted even when an output pipe is blocked",
+      "href": "https://github.com/openai/codex/releases/tag/rust-v0.175.0",
+      "why": "A watchdog or outer timeout that signals a stuck codex exec can fail to stop it if stdout is a blocked pipe. After the Codex seat is upgraded past 0.175.0, that interrupt should work. Mac is still codex-cli 0.156.1, so note it on the seat-drift card; nothing changes today.",
+      "source": "packs/2026-12-12-web-harness-lab-pack.md",
+      "tags": [
+        "Codex",
+        "exec",
+        "interrupt",
+        "watchdog",
+        "pipe",
+        "upgrade"
+      ],
+      "appliedToPlaybook": false
+    },
+    {
+      "id": "claude-p-timeout-over-10m-not-stopped-early-2026-12-12",
+      "date": "2026-12-12",
+      "displayDate": "Dec 12, 2026",
+      "title": "Claude Code 2.1.346: commands with a timeout over 10 minutes are no longer stopped early in claude -p",
+      "href": "https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md",
+      "why": "Long CLI jobs and the watchdog often give a command more than 10 minutes. After the Claude seat is upgraded past 2.1.221, a claude -p command whose own timeout is over 10 minutes should no longer be cut off early. Separate from the 09-26 quiet-background-subagent idle card. Upgrade-gated; fold into the seat-drift family rather than changing the watchdog now.",
+      "source": "packs/2026-12-12-web-harness-lab-pack.md",
+      "tags": [
+        "Claude Code",
+        "claude -p",
+        "timeout",
+        "long jobs",
+        "watchdog",
+        "upgrade"
+      ],
+      "appliedToPlaybook": false
+    },
+    {
+      "id": "usage-dsh-version-probe-needs-nvm-inside-collector-2026-12-06",
+      "date": "2026-12-06",
+      "displayDate": "Dec 6, 2026",
+      "title": "Usage dashboard DSH version still resolves to a file:// URI even when refresh.sh runs under /bin/zsh -lc",
+      "href": "https://tonyzhou05.github.io/research/usage/",
+      "why": "Refines the 12-02 KEEP / pending playbook item 19. Wrapping usage-dashboard/refresh.sh in /bin/zsh -lc was not enough today: the collected card still showed DSH ver as a file:// path under nvm's v22 tree and printed Node nvm default v18.17.1. The collector's own dsh --version soft-probe needs an nvm-aware invocation (login-shell subprocess or explicit nvm use) inside collect_and_build.py, not only an outer zsh -lc around the script.",
+      "source": "packs/2026-12-06-web-harness-lab-pack.md",
+      "tags": [
+        "usage honesty",
+        "DSH",
+        "nvm",
+        "Node",
+        "Mac launch standards",
+        "refresh.sh"
+      ],
+      "appliedToPlaybook": false
+    },
+    {
+      "id": "claude-auth-login-slow-renewal-persist-fix-2026-12-06",
+      "date": "2026-12-06",
+      "displayDate": "Dec 6, 2026",
+      "title": "Claude Code 2.1.337: claude auth login no longer loses the new sign-in after a slow token renewal",
+      "href": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md",
+      "why": "Mac Claude is still signed out (12-02 card). When Tongli upgrades past 2.1.221 and re-runs claude auth login, this upstream fix matters. Seat remains 2.1.221, so upgrade-gated \u2014 same bucket as the seat-drift / auth KEEP family; not a new playbook clause until the seat moves.",
+      "source": "packs/2026-12-06-web-harness-lab-pack.md",
+      "tags": [
+        "Claude Code",
+        "auth",
+        "seat drift",
+        "upgrade-gated"
+      ],
+      "appliedToPlaybook": false
+    },
+    {
+      "id": "dsh-upgrade-blocked-by-node-24-2026-12-03",
+      "date": "2026-12-03",
+      "displayDate": "Dec 3, 2026",
+      "title": "DSH upgrade path is blocked by Node: current DSH builds need Node 24+, the Mac has Node 22 at most",
+      "href": "https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.2.3-alpha.2",
+      "why": "Refines the Nov 30 DSH seat-drift card. npm latest/next (0.2.2-rc.5) declares engines.node >=24.9.0 and alpha (0.2.3-alpha.3) declares ^24.22.3 || >=26.13.1, while nvm on the Mac has only v18, v20 and v22 (default v22.23.3). A DSH trial upgrade needs a Node 24.22.3+ install under nvm first, keeping 22 as default for other tools unless checked. The usage dashboard should show this as a blocker rather than plain drift.",
+      "source": "packs/2026-12-03-web-harness-lab-pack.md",
+      "tags": [
+        "DSH",
+        "Mac CLI seats",
+        "seat drift",
+        "Node",
+        "nvm",
+        "usage honesty"
+      ],
+      "appliedToPlaybook": false
+    },
+    {
+      "id": "usage-claude-signed-out-and-login-shell-refresh-2026-12-02",
+      "date": "2026-12-02",
+      "displayDate": "Dec 2, 2026",
+      "title": "Usage dashboard: Claude is signed out on the Mac (claude auth status: loggedIn false), and refresh.sh from a non-login shell renders wrong DSH version and Node",
+      "href": "https://tonyzhou05.github.io/research/usage/",
+      "why": "The Claude card now says OAuth expired / not logged in, so any Claude -p routine or probe needing the subscription login will fail until claude auth login is run by Tongli. Separately, a refresh from a plain non-login shell showed the DSH version as a file:// path and Node v18.17.1; the same script from a login shell (zsh -lic) showed dsh 0.1.5-rc.3 and Node v22.23.3. Run refresh.sh through a login shell so nvm Node 22 is first on PATH.",
+      "source": "packs/2026-12-02-web-harness-lab-pack.md",
+      "tags": [
+        "usage dashboard",
+        "honesty",
+        "Claude auth",
+        "Mac CLI seats",
+        "DSH",
+        "login shell"
+      ],
+      "appliedToPlaybook": false
+    },
+    {
+      "id": "claude-p-sigterm-transcript-missing-result-2026-12-02",
+      "date": "2026-12-02",
+      "displayDate": "Dec 2, 2026",
+      "title": "Claude Code 2.1.335 \u2014 a claude -p run stopped with SIGTERM now keeps the in-flight command's result in the transcript; Mac seat (2.1.221) still lacks it",
+      "href": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md",
+      "why": "Our scripted claude -p kicks (EM, collect) are ended by timeout or the watchdog when they hang. Before 2.1.335 the running command's result could be missing from the session transcript after a SIGTERM stop, so a post-mortem or resume could show a command with no outcome. The Mac seat is on 2.1.221 and does not have the fix; until the seat-drift card is acted on, treat a timeout-killed -p transcript as incomplete for its last tool call.",
+      "source": "packs/2026-12-02-web-harness-lab-pack.md",
+      "tags": [
+        "Claude Code",
+        "claude -p",
+        "headless",
+        "timeout",
+        "watchdog",
+        "seat drift"
+      ],
+      "appliedToPlaybook": false
+    },
+    {
+      "id": "dsh-tool-call-probe-requires-successful-fetch-2026-11-30",
+      "date": "2026-11-30",
+      "displayDate": "Nov 30, 2026",
+      "title": "DSH tool-call probe must require a successful fetch: a failed tool call can still exit 0 while a real-URL fetch dies with STREAM_CLOSED",
+      "href": "https://github.com/deepseek-ai/deepseek-harness/discussions/4972",
+      "why": "Refines the Nov 29 DSH tool-call probe card. On Nov 30 a headless probe that made one web fetch of https://example.com exited 0 after DNS_ENOTFOUND, which would have marked the seat usable, yet a second probe that fetched the real Claude Code changelog URL failed again with 'STREAM_CLOSED: SSE stream ended without [DONE]'. A tool-call probe is still a false green unless the tool call succeeds (HTTP 200 and a non-empty body). Keep skipping DSH in rotation until that stricter probe passes. Discussion #4972 remains open with no comments since 2026-08-29. Fleet observation from today's probes; root cause not diagnosed.",
+      "source": "packs/2026-11-30-web-harness-lab-pack.md",
+      "tags": [
+        "Mac CLI",
+        "seat health",
+        "DSH",
+        "usage",
+        "honesty",
+        "probe design"
+      ],
+      "appliedToPlaybook": false
+    },
+    {
+      "id": "dsh-seat-version-drift-015rc3-vs-022rc5-2026-11-30",
+      "date": "2026-11-30",
+      "displayDate": "Nov 30, 2026",
+      "title": "Seat drift: Mac DSH is still 0.1.5-rc.3 while npm latest is 0.2.2-rc.5 (0.2.3-alpha.3 published Nov 28)",
+      "href": "https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.2.3-alpha.3",
+      "why": "Same honesty gap as the Nov 21 Claude/Codex seat-drift card, but DSH was never added there. The Mac seat and usage notes still only show installed 0.1.5-rc.3, while `npm view @deepseek-ai/dsh version` is 0.2.2-rc.5 and GitHub published prerelease dsh-v0.2.3-alpha.3 on 2026-11-28. Surface installed vs upstream on the dashboard. Do not upgrade without Tongli's OK: the 0.2.3-alpha.3 notes do not mention STREAM_CLOSED or a missing [DONE] sentinel, so this is not a claimed fix. If a trial upgrade is approved later, re-run the successful-fetch probe first, and note that 0.2.1-rc.1 changed headless API key precedence to environment variables and .env (not saved keys).",
+      "source": "packs/2026-11-30-web-harness-lab-pack.md",
+      "tags": [
+        "Mac CLI",
+        "seat drift",
+        "DSH",
+        "usage",
+        "honesty",
+        "upgrade"
+      ],
+      "appliedToPlaybook": false
+    },
+    {
+      "id": "dsh-tool-call-probe-not-noop-2026-11-29",
+      "date": "2026-11-29",
+      "displayDate": "Nov 29, 2026",
+      "title": "DSH seat probe must make one tool call: a no-tool 'PROBE_OK' passes while real headless runs still die with STREAM_CLOSED",
+      "href": "",
+      "why": "Refines the Nov 27 DSH seat-health card. On Nov 29 a trivial `dsh --profile headless \"Reply with exactly: PROBE_OK\"` exited 0, yet the real scout run in tmux (grok-tmux-run) failed again with 'STREAM_CLOSED: SSE stream ended without [DONE]' right after the model said it would fetch pages. A no-tool probe is a false green. Make the seat preflight and dashboard probe do at least one tool call (e.g. a single web fetch) before marking DSH usable, and keep skipping DSH in rotation until that probe passes. Fleet observation from the pack and tmux log; root cause not diagnosed.",
+      "source": "packs/2026-11-29-web-harness-lab-pack.md",
+      "tags": [
+        "Mac CLI",
+        "seat health",
+        "DSH",
+        "usage",
+        "honesty",
+        "probe design"
+      ],
+      "appliedToPlaybook": false
+    },
+    {
+      "id": "dsh-auth-ok-headless-stream-closed-seat-probe-2026-11-27",
+      "date": "2026-11-27",
+      "displayDate": "Nov 27, 2026",
+      "title": "DSH seat: AUTH_OK on the usage dashboard, but every headless run since Nov 5 dies with STREAM_CLOSED. Probe headless, not just auth",
+      "href": "",
+      "why": "The usage dashboard shows DSH 0.1.5-rc.3 as AUTH_OK with prepaid credits, yet dsh --profile headless exited 1 with 'STREAM_CLOSED: SSE stream ended without [DONE]' within seconds on every Harness Lab rotation try (Nov 5, 8, 9, 15, 18, 22 and 27, run in tmux via grok-tmux-run). Auth OK is not seat usable. Add a short headless smoke probe to the seat preflight and dashboard (e.g. HEADLESS_FAILING with last-failure date), and have rotation skip DSH until a probe passes instead of spending a tmux run each time. Fleet observation from pack seat notes and today's tmux log; root cause not diagnosed.",
+      "source": "packs/2026-11-27-web-harness-lab-pack.md",
+      "tags": [
+        "Mac CLI",
+        "seat health",
+        "DSH",
+        "usage",
+        "honesty",
+        "routines"
+      ],
+      "appliedToPlaybook": false
+    },
+    {
+      "id": "seat-version-drift-preflight-claude-codex-2026-11-21",
+      "date": "2026-11-21",
+      "displayDate": "Nov 21, 2026",
+      "title": "Seat drift: Mac Claude Code 2.1.221 and Codex 0.156.1 trail the headless fixes our cards cite (changelog head 2.1.330 / Codex 0.171.0)",
+      "href": "https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md",
+      "why": "Recent cards (claude -p exiting 0 on a full disk, settings lost on concurrent saves) only take effect after an upgrade, but the Mac seats are still on older versions. Add a version line to the seat preflight and gate upgrades through the EM loop so KEEP cards describe behavior the fleet actually has.",
+      "source": "packs/2026-11-21-web-harness-lab-pack.md",
+      "tags": [
+        "Mac CLI",
+        "seat health",
+        "Claude",
+        "Codex",
+        "routines"
+      ],
+      "appliedToPlaybook": true
+    },
+    {
+      "id": "claude-resume-empty-session-invalid-timestamp-2026-11-20",
+      "date": "2026-11-20",
+      "displayDate": "Nov 20, 2026",
+      "title": "Claude Code 2.1.330 \u2014 --continue / --resume could open an empty session or fail when the last saved message had a missing or invalid timestamp",
+      "href": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md",
+      "why": "grok-tmux-watchdog --on-stale resumes the same session and EM follow-ups reuse session ids. On 2.1.221 a resume can silently open an empty session, so the follow-up runs without its history and looks like progress. Until upgrade, after a watchdog or manual resume, confirm the resumed turn still sees prior context (for example the transcript did not restart) before trusting its output. Release notes only; not reproduced.",
+      "source": "packs/2026-11-20-web-harness-lab-pack.md",
+      "tags": [
+        "Mac CLI",
+        "Claude",
+        "resume",
+        "watchdog",
+        "EM",
+        "upgrade"
+      ],
+      "appliedToPlaybook": true
+    },
+    {
+      "id": "claude-json-settings-concurrent-save-reset-2026-11-20",
+      "date": "2026-11-20",
+      "displayDate": "Nov 20, 2026",
+      "title": "Claude Code 2.1.329 / 2.1.330 \u2014 ~/.claude.json could reset to defaults on a stalled or locked save, and concurrent processes could lose user-settings changes",
+      "href": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md",
+      "why": "The Mac can run several Claude processes at once (routine claude -p kicks, EM seats, the usage probe). On 2.1.221, a save that hits a network stall or file lock can reset ~/.claude.json to defaults, and concurrent saves can drop user-settings changes, so a later unattended kick can start with lost trust/settings state and look like an auth or config failure. Until upgrade, keep a dated copy of ~/.claude.json and ~/.claude/settings.json before batch kicks and stagger Claude process starts; fixed after 2.1.330. Extends the 11-05/11-06 ~/.claude.json cards. Release notes only; not reproduced.",
+      "source": "packs/2026-11-20-web-harness-lab-pack.md",
+      "tags": [
+        "Mac CLI",
+        "Claude",
+        "settings",
+        "concurrency",
+        "unattended",
+        "upgrade"
+      ],
+      "appliedToPlaybook": false
+    },
+    {
+      "id": "claude-p-settings-fetch-stall-hang-2026-11-18",
+      "date": "2026-11-18",
+      "displayDate": "Nov 18, 2026",
+      "title": "Claude Code 2.1.327 \u2014 claude -p could hang before its first request when the fetch of a model's settings stalled",
+      "href": "https://code.claude.com/docs/en/changelog",
+      "why": "Unattended routine and EM kicks use claude -p on the Mac. On 2.1.221, a stalled fetch of model settings (for example at a proxy) can hang the kick before any model request, so the pane and log stay quiet and the tmux watchdog can treat a settings-fetch stall as a hung turn. After 2.1.327 it goes on without those settings after 10 seconds. Until the seat is upgraded, a claude -p kick with no first request should not be recycled on silence alone if a settings fetch could still be waiting; after upgrade, 10 seconds plus the usual log/process checks is enough.",
+      "source": "packs/2026-11-18-web-harness-lab-pack.md",
+      "tags": [
+        "Mac CLI",
+        "Claude",
+        "claude -p",
+        "settings",
+        "hang",
+        "watchdog",
+        "unattended",
+        "upgrade"
+      ],
+      "appliedToPlaybook": true
+    },
+    {
+      "id": "claude-headless-resume-same-uuid-message-loss-2026-11-18",
+      "date": "2026-11-18",
+      "displayDate": "Nov 18, 2026",
+      "title": "Claude Code 2.1.327 \u2014 headless sessions could lose stored messages on resume when a message was sent again with the same UUID after the process was killed",
+      "href": "https://code.claude.com/docs/en/changelog",
+      "why": "A watchdog or outer timeout can kill a stuck claude -p / headless process and retry. On 2.1.221, if the retry resends a message with the same UUID, a resume can drop stored messages, so the follow-up turn looks like a clean start and the lost work is invisible in the transcript the watchdog later scans. After 2.1.327 that path is fixed. Until upgrade, a killed headless retry should use a fresh message id (or a fresh session) rather than resending the same UUID.",
+      "source": "packs/2026-11-18-web-harness-lab-pack.md",
+      "tags": [
+        "Mac CLI",
+        "Claude",
+        "headless",
+        "resume",
+        "watchdog",
+        "unattended",
+        "upgrade"
+      ],
+      "appliedToPlaybook": true
+    },
+    {
+      "id": "claude-allowedtools-incomplete-rule-warning-2026-11-18",
+      "date": "2026-11-18",
+      "displayDate": "Nov 18, 2026",
+      "title": "Claude Code 2.1.326 \u2014 startup warning when an --allowedTools, --disallowedTools or --tools value has an entry that doesn't look like a complete rule",
+      "href": "https://code.claude.com/docs/en/changelog",
+      "why": "Scripted claude -p kicks already pass explicit --allowedTools / --disallowedTools. On 2.1.221, an incomplete rule can be accepted with no warning, so a kick may run with a weaker allow/deny set than the script meant. After 2.1.326, start-up warns when an entry doesn't look like a complete rule. Until upgrade, treat those flags as easy to typo silently; after upgrade, fail the kick if that warning appears.",
+      "source": "packs/2026-11-18-web-harness-lab-pack.md",
+      "tags": [
+        "Mac CLI",
+        "Claude",
+        "allowedTools",
+        "settings",
+        "unattended",
+        "upgrade"
+      ],
+      "appliedToPlaybook": false
+    },
+    {
+      "id": "codex-0169-exec-untrusted-dir-requires-trust-2026-11-15",
+      "date": "2026-11-15",
+      "displayDate": "Nov 15, 2026",
+      "title": "Codex 0.169.0 \u2014 codex exec keeps project config and MCP disabled in untrusted directories even with workspace-write",
+      "href": "https://github.com/openai/codex/releases/tag/rust-v0.169.0",
+      "why": "Unattended Codex seats use codex exec. After an upgrade to 0.169.0, project configuration and MCP servers stay disabled in a directory that is not already trusted, even when the kick passes --sandbox workspace-write. A kick that relied on project MCP or config would silently run without them. Before upgrading, mark the seat directories trusted or pass --trust on codex exec or codex review so project trust is saved explicitly. Mac seat is still on 0.156.1. Not reproduced on this seat. appliedToPlaybook false.",
+      "source": "packs/2026-11-15-web-harness-lab-pack",
+      "tags": [
+        "Mac CLI",
+        "Codex",
+        "exec",
+        "trust",
+        "MCP",
+        "unattended",
+        "upgrade"
+      ],
+      "appliedToPlaybook": true
+    },
+    {
+      "id": "claude-p-silent-model-switch-text-output-2026-11-15",
+      "date": "2026-11-15",
+      "displayDate": "Nov 15, 2026",
+      "title": "Claude Code 2.1.323 \u2014 claude -p could silently use another model in text output when settings blocked the requested one",
+      "href": "https://code.claude.com/docs/en/changelog",
+      "why": "Usage notes and EM proof treat the requested model as the one that ran. On 2.1.221, text-output claude -p can switch to another model with no warning when settings block the requested one, so a PROXY or run note would attribute tokens to the wrong model. After upgrade it warns on stderr. Until then, read the model actually used from the JSON or result metadata, not from the kick's --model flag alone. Not reproduced on this seat. appliedToPlaybook false.",
+      "source": "packs/2026-11-15-web-harness-lab-pack",
+      "tags": [
+        "Mac CLI",
+        "Claude",
+        "usage",
+        "honesty",
+        "EM",
+        "unattended"
+      ],
+      "appliedToPlaybook": false
+    },
+    {
+      "id": "claude-p-hook-progress-heartbeat-30s-2026-11-15",
+      "date": "2026-11-15",
+      "displayDate": "Nov 15, 2026",
+      "title": "Claude Code 2.1.323 \u2014 progress heartbeat every 30s while hooks run long in claude -p",
+      "href": "https://code.claude.com/docs/en/changelog",
+      "why": "Routine kicks and EM proof run unattended claude -p on the Mac, and a long PreToolUse or PostToolUse hook can leave the pane and heartbeat file quiet long enough for the tmux watchdog to treat the turn as hung. 2.1.323 emits a progress heartbeat every 30 seconds while hooks run long in claude -p and SDK sessions, so a host will not end the turn as hung. Until the seat is upgraded from 2.1.221, a long hook with no pane output should not be enough on its own to recycle the seat. Not reproduced on this seat. appliedToPlaybook false.",
+      "source": "packs/2026-11-15-web-harness-lab-pack",
+      "tags": [
+        "Mac CLI",
+        "Claude",
+        "hooks",
+        "heartbeat",
+        "watchdog",
+        "unattended"
+      ],
+      "appliedToPlaybook": false
+    },
+    {
+      "id": "claude-auth-status-short-command-lock-hang-2026-11-15",
+      "date": "2026-11-15",
+      "displayDate": "Nov 15, 2026",
+      "title": "Claude Code 2.1.325 \u2014 claude auth status and other short commands could leave a lock that hung the next session",
+      "href": "https://code.claude.com/docs/en/changelog",
+      "why": "The usage probe and other short CLI checks can run claude auth status just before a claude -p kick. On 2.1.221, that short command can leave a lock behind on a Console profile and make the next session hang for about a minute, which looks like a stalled kick to the watchdog and delays the routine. Until upgrade, do not run those short commands immediately before a claude -p kick, or allow about a minute before treating the hang as a stall. Whether the fleet usage probe currently calls claude auth status was not checked on this run. appliedToPlaybook false.",
+      "source": "packs/2026-11-15-web-harness-lab-pack",
+      "tags": [
+        "Mac CLI",
+        "Claude",
+        "usage",
+        "locks",
+        "watchdog",
+        "unattended"
+      ],
+      "appliedToPlaybook": false
+    },
+    {
+      "id": "watchdog-functional-liveness-canary-ack-file-2026-11-10",
+      "date": "2026-11-10",
+      "displayDate": "Nov 10, 2026",
+      "title": "Watchdog liveness canary: inject a task that must touch an ack file",
+      "href": "https://matthewrandallsmith.com/loom/",
+      "why": "Our watchdog checks are passive (pane text, heartbeat files, JSONL mtime, process table), so a wedged message pump can look healthy to all of them. A canary sends one line through the same input path as real kicks asking the agent to run one command that touches an ack file, then checks that the file's mtime moved; two consecutive misses justify a non-destructive recycle, and destructive actions still need a definitive positive signal. It certifies the whole path. Needs a dedicated ack path and a dry-run first. Single practitioner write-up, not reproduced here. appliedToPlaybook false.",
+      "source": "packs/2026-11-10-web-harness-lab-pack",
+      "tags": [
+        "watchdog",
+        "canary",
+        "liveness",
+        "tmux",
+        "long jobs"
+      ],
+      "appliedToPlaybook": false
+    },
+    {
+      "id": "launchd-keepalive-tmux-detached-respawn-loop-2026-11-10",
+      "date": "2026-11-10",
+      "displayDate": "Nov 10, 2026",
+      "title": "launchd KeepAlive plus a detached tmux launcher loops; use RunAtLoad and a has-session guard",
+      "href": "https://news.creeta.com/en/claude-code-launchd-tmux-respawn-loop/",
+      "why": "A LaunchAgent that starts a seat with tmux new-session -d under KeepAlive tracks the tmux client, which exits 0 immediately, so launchd relaunches it in a loop until its own throttling slows it. Rule for our plists: launchd only bootstraps (RunAtLoad, no KeepAlive) behind an idempotent tmux has-session guard, and restart policy lives in the watchdog with a restart cap. Cheap lint to add beside the Weekday-spelling lint. Not reproduced on this Mac. appliedToPlaybook false.",
+      "source": "packs/2026-11-10-web-harness-lab-pack",
+      "tags": [
+        "launchd",
+        "tmux",
+        "watchdog",
+        "respawn",
+        "plist lint"
+      ],
+      "appliedToPlaybook": false
+    },
+    {
+      "id": "tmux-38-pane-last-output-time-2026-11-09",
+      "date": "2026-11-09",
+      "displayDate": "Nov 9, 2026",
+      "title": "tmux 3.8 \u2014 pane_last_output_time and pane_output_generation for the watchdog",
+      "href": "https://raw.githubusercontent.com/tmux/tmux/master/CHANGES",
+      "why": "The tmux watchdog decides whether a long CLI job is stalled by comparing heartbeat files and pane captures. tmux 3.8 adds format variables for when a pane last produced output and a counter that changes with output, so the watchdog can read them with tmux display -p instead of diffing capture-pane text, which avoids false stalled verdicts when a screen redraws the same text. On MacBookPro (tmux 3.7b) both print empty, so the Mac needs the 3.8 upgrade first. appliedToPlaybook false.",
+      "source": "packs/2026-11-09-web-harness-lab-pack",
+      "tags": [
+        "tmux",
+        "watchdog",
+        "heartbeats",
+        "long jobs",
+        "upgrade"
+      ],
+      "appliedToPlaybook": false
+    },
+    {
+      "id": "claude-retry-watchdog-needs-outer-timeout-2026-11-08",
+      "date": "2026-11-08",
+      "displayDate": "Nov 8, 2026",
+      "title": "CLAUDE_CODE_RETRY_WATCHDOG \u2014 pair with a hard outer timeout before 2.1.311",
+      "href": "https://github.com/anthropics/claude-code/releases/tag/v2.1.311",
+      "why": "Amends the unattended-seat retry-watchdog card. Release notes for 2.1.311 say that on older versions a request the API marked not to retry could be retried for minutes, or indefinitely in unattended retry mode. On an older seat, pair the env var with a hard outer timeout (or upgrade first) so a routine kick cannot hang until the tmux watchdog notices. appliedToPlaybook false.",
+      "source": "packs/2026-11-08-web-harness-lab-pack",
+      "tags": [
+        "Mac CLI",
+        "Claude",
+        "retries",
+        "watchdog",
+        "routines",
+        "amendment"
+      ],
+      "appliedToPlaybook": true
+    },
+    {
+      "id": "claude-p-exit0-empty-stdout-startup-failure-2026-11-08",
+      "date": "2026-11-08",
+      "displayDate": "Nov 8, 2026",
+      "title": "claude -p could exit 0 with no output when startup failed (fixed 2.1.314)",
+      "href": "https://github.com/anthropics/claude-code/releases/tag/v2.1.314",
+      "why": "Release notes for 2.1.314 say claude -p used to exit 0 with no output when startup failed. Routine kicks and EM proof that treat exit 0 as success could log a clean run that never happened. On older seats, treat empty stdout or a missing JSON result as failure regardless of exit code. Distinct from the disk-full transcript and API-error cards. appliedToPlaybook false.",
+      "source": "packs/2026-11-08-web-harness-lab-pack",
+      "tags": [
+        "Mac CLI",
+        "Claude",
+        "exit codes",
+        "EM",
+        "routines",
+        "honesty"
+      ],
+      "appliedToPlaybook": true
+    },
+    {
+      "id": "claude-orphaned-shell-children-on-self-exit-2026-11-08",
+      "date": "2026-11-08",
+      "displayDate": "Nov 8, 2026",
+      "title": "Claude Code 2.1.316 \u2014 shell commands could be left running when Claude exits by itself",
+      "href": "https://github.com/anthropics/claude-code/releases/tag/v2.1.316",
+      "why": "Release notes say Claude Code could leave shell commands running on macOS/Linux when it exits by itself (for example credentials refused). On older seats a tmux pane can stay busy or keep a heartbeat fresh after the agent is gone. Until the seat is upgraded, the watchdog should check for orphaned child processes when the Claude PID is gone instead of trusting pane activity alone. Not reproduced on this seat. appliedToPlaybook false.",
+      "source": "packs/2026-11-08-web-harness-lab-pack",
+      "tags": [
+        "Mac CLI",
+        "Claude",
+        "tmux",
+        "watchdog",
+        "orphans",
+        "long jobs"
+      ],
+      "appliedToPlaybook": false
+    },
+    {
+      "id": "claude-deny-instead-of-prompting-2026-11-07",
+      "date": "2026-11-07",
+      "displayDate": "Nov 7, 2026",
+      "title": "Claude Code 2.1.319: permissions.denyInsteadOfPrompting denies a tool that would wait on a permission prompt and lets the turn continue",
+      "href": "https://github.com/anthropics/claude-code/releases/tag/v2.1.319",
+      "why": "Unattended CoS and routine kicks already have --permission-mode dontAsk on 2.1.221 for parent -p runs. The new settings key applies in terminal sessions, subagents and teammates: a call that would sit on a prompt is denied and the turn continues, so a nested Dual-LGTM or long-job subagent is less likely to hang a pane until the watchdog calls it stalled. Apply after upgrading the shared Mac seat.",
+      "source": "packs/2026-11-07-web-harness-lab-pack.md",
+      "tags": [
+        "Mac CLI",
+        "Claude",
+        "permissions",
+        "unattended",
+        "watchdog",
+        "routines",
+        "subagents"
+      ],
+      "appliedToPlaybook": false
+    },
+    {
+      "id": "claude-ai-login-fallback-ant-auth-console-billing-2026-11-07",
+      "date": "2026-11-07",
+      "displayDate": "Nov 7, 2026",
+      "title": "Claude Code 2.1.319: warn when a claude.ai login ends and the seat continues on ant auth login, and name the billed Console org at startup",
+      "href": "https://github.com/anthropics/claude-code/releases/tag/v2.1.319",
+      "why": "Usage-dashboard honesty depends on knowing which credential is actually billed. After upgrade, an expired claude.ai login that silently keeps working via ant auth login (Console-org billing) is warned, and startup names the Console organization being billed, so probes and operators can stop attributing spend to the subscription surface. Complements the 11-04 loginExpiresAt probe, which only says when a sign-in ends.",
+      "source": "packs/2026-11-07-web-harness-lab-pack.md",
+      "tags": [
+        "Mac CLI",
+        "Claude",
+        "usage",
+        "honesty",
+        "auth"
+      ],
+      "appliedToPlaybook": false
+    },
+    {
+      "id": "claude-401-retry-refresh-other-sessions-2026-11-07",
+      "date": "2026-11-07",
+      "displayDate": "Nov 7, 2026",
+      "title": "Claude Code 2.1.319: a request that kept 401-failing no longer refreshes login on every retry and 401s other sessions",
+      "href": "https://github.com/anthropics/claude-code/releases/tag/v2.1.319",
+      "why": "Many routine and Dual-LGTM claude -p kicks share one macOS login. On 2.1.221 a single stuck 401 could refresh login on every retry and knock other parallel jobs into 401s, which looks like a fleet-wide auth outage to the watchdog. After upgrade that refresh storm is fixed, so one bad kick is less likely to poison siblings. Distinct from the 11-04 card about signing in again making other jobs exit Not logged in.",
+      "source": "packs/2026-11-07-web-harness-lab-pack.md",
+      "tags": [
+        "Mac CLI",
+        "Claude",
+        "auth",
+        "concurrency",
+        "routines",
+        "watchdog"
+      ],
+      "appliedToPlaybook": false
+    },
+    {
+      "id": "codex-0167-auth-refresh-keyring-2026-11-06",
+      "date": "2026-11-06",
+      "displayDate": "Nov 6, 2026",
+      "title": "Codex 0.167.0 stable (2026-11-06): auth-refresh failures treated as transient and token refresh survives an unreadable keyring; Mac seat is on 0.156.1",
+      "href": "https://github.com/openai/codex/releases",
+      "why": "The usage dashboard and Astra reviews depend on the Codex seat staying authenticated across unattended runs. 0.167.0 treats auth reload failures as transient during token refresh and preserves fallback token refreshes when the keyring is unreadable, which is the failure shape a locked-keychain headless Mac produces. The Mac seat reports 0.156.1, eleven minors behind.",
+      "source": "packs/2026-11-06-web-harness-lab-pack.md",
+      "tags": [
+        "Mac CLI",
+        "Codex",
+        "auth",
+        "usage PROXY honesty",
+        "version drift"
+      ],
+      "appliedToPlaybook": false
+    },
+    {
+      "id": "claude-noninteractive-no-overwrite-claude-json-2026-11-06",
+      "date": "2026-11-06",
+      "displayDate": "Nov 6, 2026",
+      "title": "Claude Code 2.1.318: non-interactive launches no longer overwrite an invalid ~/.claude.json with defaults, and claude -p-only homes now keep a backup",
+      "href": "https://github.com/anthropics/claude-code/releases/tag/v2.1.318",
+      "why": "Every routine and CoS kick shares one macOS home. On 2.1.221 a half-written or invalid ~/.claude.json could be silently replaced by defaults, dropping trusted folders and MCP servers without any failing exit. After upgrade the start fails closed with restore instructions, and a home that only runs claude -p gets a fresh backup before the last good one is deleted, so the watchdog sees a real failure instead of a quietly reset seat.",
+      "source": "packs/2026-11-06-web-harness-lab-pack.md",
+      "tags": [
+        "Mac CLI",
+        "Claude",
+        "routines",
+        "config integrity",
+        "watchdog"
+      ],
+      "appliedToPlaybook": false
+    },
+    {
+      "id": "muse-no-allowance-402-billing-denied-2026-11-05",
+      "date": "2026-11-05",
+      "displayDate": "Nov 5, 2026",
+      "title": "Muse: treat muse usage no_allowance and exec 402 billing_error as billing-denied, not a crash",
+      "href": "https://dev.meta.ai/docs/muse-code/changelog",
+      "why": "Today's rotation smoke showed muse usage reporting no_allowance and muse exec returning API 402 billing_error. The usage dashboard and seat rotation should mark Muse as billing-denied and skip long jobs, rather than retrying or logging a Mac miss as if the binary died.",
+      "source": "packs/2026-11-05-web-harness-lab-pack.md",
+      "tags": [
+        "Muse",
+        "usage",
+        "Mac CLI",
+        "seat rotation"
+      ],
+      "appliedToPlaybook": true
+    },
+    {
+      "id": "claude-p-stops-rewriting-claude-json-2026-11-05",
+      "date": "2026-11-05",
+      "displayDate": "Nov 5, 2026",
+      "title": "Claude Code 2.1.318: unattended claude -p runs stop rewriting ~/.claude.json when nothing changed",
+      "href": "https://github.com/anthropics/claude-code/releases/tag/v2.1.318",
+      "why": "Routines fire many short claude -p kicks under one macOS home. On the Mac's 2.1.221 every run can rewrite the shared config even when nothing changed, racing other seats and churning mtime-based probes. After upgrading the Mac seat, idle kicks stop touching the file, so usage and auth probes and concurrent panes see a quieter config.",
+      "source": "packs/2026-11-05-web-harness-lab-pack.md",
+      "tags": [
+        "Mac CLI",
+        "Claude",
+        "routines",
+        "concurrency"
+      ],
+      "appliedToPlaybook": false
+    },
+    {
+      "id": "claude-p-no-false-success-turn-step-2026-11-05",
+      "date": "2026-11-05",
+      "displayDate": "Nov 5, 2026",
+      "title": "Claude Code 2.1.318: claude -p no longer reports success when an API error cut off a reply under a turn.step hook",
+      "href": "https://github.com/anthropics/claude-code/releases/tag/v2.1.318",
+      "why": "Watchdogs and EM proof treat exit 0 as success. On 2.1.221 a cut-off reply under a turn.step hook could still exit cleanly and look like a finished kick. After upgrading, that path stops masquerading as success so the watchdog can surface a real failure.",
+      "source": "packs/2026-11-05-web-harness-lab-pack.md",
+      "tags": [
+        "Mac CLI",
+        "Claude",
+        "watchdog",
+        "EM",
+        "exit codes"
+      ],
+      "appliedToPlaybook": false
+    },
+    {
+      "id": "claude-mcp-add-remove-config-lock-2026-11-05",
+      "date": "2026-11-05",
+      "displayDate": "Nov 5, 2026",
+      "title": "Claude Code 2.1.318: claude mcp add and remove wait for the config lock or exit 1",
+      "href": "https://github.com/anthropics/claude-code/releases/tag/v2.1.318",
+      "why": "Scripted MCP edits during Dual-LGTM or Astra preflight share ~/.claude.json with live panes. On 2.1.221 add and remove could write without the lock. After upgrading they wait or exit 1, so a routine can fail closed instead of silently dropping a required server.",
+      "source": "packs/2026-11-05-web-harness-lab-pack.md",
+      "tags": [
+        "Mac CLI",
+        "Claude",
+        "MCP",
+        "routines",
+        "concurrency"
+      ],
+      "appliedToPlaybook": false
+    },
+    {
+      "id": "claude-macos-many-bash-stall-fix-2026-11-05",
+      "date": "2026-11-05",
+      "displayDate": "Nov 5, 2026",
+      "title": "Claude Code 2.1.318: macOS sessions with many running Bash commands no longer stall while memory grows",
+      "href": "https://github.com/anthropics/claude-code/releases/tag/v2.1.318",
+      "why": "Long CoS and EM panes often leave several Bash tools running (collect, curate, sync helpers). On 2.1.221 that pattern can stall the session and balloon memory, which the tmux watchdog only sees as silence. Upgrading the Mac seat removes that hang class.",
+      "source": "packs/2026-11-05-web-harness-lab-pack.md",
+      "tags": [
+        "Mac CLI",
+        "Claude",
+        "tmux",
+        "watchdog",
+        "long jobs"
+      ],
+      "appliedToPlaybook": false
+    },
+    {
+      "id": "claude-relogin-not-logged-in-parallel-jobs-2026-11-04",
+      "date": "2026-11-04",
+      "displayDate": "Nov 4, 2026",
+      "title": "Before Claude Code 2.1.318, signing in again in one terminal could make other jobs on the same home exit Not logged in",
+      "href": "https://github.com/anthropics/claude-code/releases/tag/v2.1.318",
+      "why": "The fleet runs several Claude panes under one macOS home. On the Mac's 2.1.221, re-running claude auth login in one pane can knock in-flight tmux jobs out with Not logged in. Until the seat is upgraded, re-auth only when no Claude job is running, and have the watchdog treat a Not logged in exit as an auth event, not a crash.",
+      "source": "packs/2026-11-04-web-harness-lab-pack.md",
+      "tags": [
+        "Mac CLI",
+        "Claude",
+        "tmux",
+        "watchdog",
+        "auth"
+      ],
+      "appliedToPlaybook": true
+    },
+    {
+      "id": "claude-auth-login-expires-at-usage-probe-2026-11-04",
+      "date": "2026-11-04",
+      "displayDate": "Nov 4, 2026",
+      "title": "Claude Code 2.1.318: claude auth status shows when the sign-in ends (loginExpiresAt), so the usage probe can warn before it lapses",
+      "href": "https://github.com/anthropics/claude-code/releases/tag/v2.1.318",
+      "why": "2.1.318 adds loginExpiresAt to claude auth status, credential_expires_at to claude -p JSON, and a stderr warning 10 days before a stored claude.ai sign-in ends. The Claude seat probe has lapsed before (10-24 needed claude auth login); after upgrading the Mac seat from 2.1.221, the usage dashboard can show days until expiry and routine kicks can warn early instead of failing on the day.",
+      "source": "packs/2026-11-04-web-harness-lab-pack.md",
+      "tags": [
+        "Mac CLI",
+        "Claude",
+        "usage",
+        "auth",
+        "routines"
+      ],
+      "appliedToPlaybook": false
+    },
+    {
+      "id": "watchdog-auto-restart-seen-alive-guard-cooldown-2026-11-03",
+      "date": "2026-11-03",
+      "displayDate": "Nov 3, 2026",
+      "title": "If the watchdog ever auto-restarts panes: only restart an agent seen alive recently, with a restart cooldown",
+      "href": "https://amux.io/blog/auto-restart-ai-agents/",
+      "why": "amux only auto-restarts a Claude pane that was seen alive within the last 10 minutes and waits 90 seconds between restarts, so a crash-on-start seat cannot loop. grok-tmux-watchdog has no restart logic today (log-age plus Enter only), so this is the guard to build in before adding any restart, alongside the remain-on-exit / pane-died crash hook.",
+      "source": "packs/2026-11-03-web-harness-lab-pack.md",
+      "tags": [
+        "tmux",
+        "watchdog",
+        "crash loop"
+      ],
+      "appliedToPlaybook": true
+    },
+    {
+      "id": "claude-p-exit0-lost-transcript-disk-preflight-2026-11-03",
+      "date": "2026-11-03",
+      "displayDate": "Nov 3, 2026",
+      "title": "Claude Code 2.1.317: claude -p used to exit 0 when a full disk lost its transcript, so pre-flight free space until upgraded",
+      "href": "https://www.claudeupdates.dev/version/2.1.317",
+      "why": "Watchdogs and routine kicks treat exit 0 as success. Before 2.1.317, a full disk or quota could silently lose the transcript or ~/.claude.json writes while claude -p still exited 0. The Mac seat is on 2.1.221, so scripted kicks should check free space first; after upgrading, exit 1 becomes a real failure the watchdog should surface.",
+      "source": "packs/2026-11-03-web-harness-lab-pack.md",
+      "tags": [
+        "Mac CLI",
+        "Claude",
+        "watchdog",
+        "routines",
+        "exit codes"
+      ],
+      "appliedToPlaybook": true
+    },
+    {
+      "id": "claude-permissionrequest-hook-allow-ignored-headless-2026-11-02",
+      "date": "2026-11-02",
+      "displayDate": "Nov 2, 2026",
+      "title": "Claude Code 2.1.314+: a PermissionRequest hook can't approve person-only actions in headless runs, so pre-authorize instead",
+      "href": "https://changelogs.core-directive.com/v/2.1.314/e/permissionrequest-hook-allow-ignored-when-no-person-can-appr",
+      "why": "In headless runs (claude -p kicks, routines), Claude Code now ignores a PermissionRequest hook's allow for actions only a person may approve; a deny from the hook still works. Unattended seats should therefore get their permissions up front with --allowedTools or a permission mode, never via a hook that answers allow. The Mac's current PermissionRequest hook is the Orca status forwarder that returns {} and approves nothing, so nothing breaks today; Mac Claude is 2.1.221, below the change.",
+      "source": "packs/2026-11-02-web-harness-lab-pack.md",
+      "tags": [
+        "Mac CLI",
+        "Claude",
+        "hooks",
+        "routines",
+        "permissions"
+      ],
+      "appliedToPlaybook": true
+    },
+    {
+      "id": "tmux-remain-on-exit-failed-pane-died-hook-2026-11-01",
+      "date": "2026-11-01",
+      "displayDate": "Nov 1, 2026",
+      "title": "tmux remain-on-exit failed + a pane-died hook so crashed long CLI jobs leave a corpse and a heartbeat line",
+      "href": "https://raw.githubusercontent.com/tmux/tmux/3.7/CHANGES",
+      "why": "Set remain-on-exit failed on the job window so only non-zero exits keep their pane (tmux shows the exit status or signal name), and attach a pane-died hook that appends a crash line to the job's heartbeat/stream log the moment it happens. This covers the blind spot of monitor-silence and wait-for -S: a job that crashes never signals and otherwise just looks quiet. Clean exits still close as before. Available since tmux 3.2 (not new in 3.7); accepted on the Mac's tmux 3.7b. Pane hooks are pane options, so set them with -g or on the job's own pane.",
+      "source": "packs/2026-11-01-web-harness-lab-pack.md",
+      "tags": [
+        "tmux",
+        "watchdog",
+        "long jobs",
+        "CoS",
+        "Mac CLI"
+      ],
+      "appliedToPlaybook": true
+    },
+    {
+      "id": "tmux-wait-for-completion-channel-long-jobs-2026-10-31",
+      "date": "2026-10-31",
+      "displayDate": "Oct 31, 2026",
+      "title": "tmux wait-for -S completion channels instead of sleep/capture-pane polling for CoS-launched long jobs",
+      "href": "https://libtmux-mcp.git-pull.com/tools/pane/wait-for-channel/",
+      "why": "End the tmux job command with '; status=$?; tmux wait-for -S <job>; exit $status' and have the orchestrator block on that named channel instead of polling the pane. It is edge-triggered and has no built-in timeout: a killed job never signals, so wrap the wait in a timer (macOS has no timeout binary by default; use gtimeout or a shell-level timer) and keep the heartbeat / monitor-silence watchdog as the backstop. Mac tmux is 3.7b.",
+      "source": "packs/2026-10-31-web-harness-lab-pack.md",
+      "tags": [
+        "tmux",
+        "watchdog",
+        "CoS",
+        "long jobs",
+        "Mac CLI"
+      ],
+      "appliedToPlaybook": true
+    },
+    {
+      "id": "claude-subprocess-env-scrub-hooks-mcp-2026-10-31",
+      "date": "2026-10-31",
+      "displayDate": "Oct 31, 2026",
+      "title": "CLAUDE_CODE_SUBPROCESS_ENV_SCRUB=1 keeps cloud and GitHub credentials out of hooks, Bash and stdio MCP servers",
+      "href": "https://code.claude.com/docs/en/sandboxing",
+      "why": "Watchdog hooks, vault writers and MCP servers spawned by a Claude seat inherit its environment. Setting this flag makes Claude do a best-effort scrub of Anthropic, cloud and GitHub credentials from child processes while the parent keeps them for its own calls, a cheap extra guard for the no-secrets-in-packs-or-logs rule. It is not a full secret boundary, so check that each hook still gets the variables it needs before turning it on for a routine.",
+      "source": "packs/2026-10-31-web-harness-lab-pack.md",
+      "tags": [
+        "Mac CLI",
+        "Claude",
+        "hooks",
+        "secrets",
+        "vault"
+      ],
+      "appliedToPlaybook": false
+    },
+    {
+      "id": "claude-code-retry-watchdog-unattended-seats-2026-10-31",
+      "date": "2026-10-31",
+      "displayDate": "Oct 31, 2026",
+      "title": "CLAUDE_CODE_RETRY_WATCHDOG=1 so unattended claude -p seats back off on 429/529 capacity errors instead of dying",
+      "href": "https://code.claude.com/docs/en/env-vars",
+      "why": "Scheduled and tmux Claude jobs currently fail the slot when capacity errors outlast the default retries. This native env var (Claude Code 2.1.186+, Mac is on 2.1.221) retries 429/529 capacity errors with backoff up to 5 minutes or the reported reset, but still fails fast on spend-limit or exhausted-credit 429s, so the watchdog sees a real stop rather than a flaky one and usage limits stay honest. Pair it with CLAUDE_CODE_RETRY_WATCHDOG_MAX_WAIT_MS so a job can't hang past its tmux slot.",
+      "source": "packs/2026-10-31-web-harness-lab-pack.md",
+      "tags": [
+        "Mac CLI",
+        "Claude",
+        "watchdog",
+        "routines",
+        "usage honesty"
+      ],
+      "appliedToPlaybook": true
+    },
+    {
+      "id": "tmux-monitor-silence-alert-hook-watchdog-2026-10-30",
+      "date": "2026-10-30",
+      "displayDate": "Oct 30, 2026",
+      "title": "tmux monitor-silence + alert-silence hook as a native quiet-pane signal for the watchdog",
+      "href": "https://libtmux.org/en/tmux/latest/catalog/options/monitor-silence/",
+      "why": "grok-tmux-watchdog only polls log age every ~540s. tmux can flag a window silent for N seconds (window_silence_flag) and fire an alert-silence hook once, turning the quiet check into an event. Probed on the Mac's tmux 3.7b today: the flag set after 2s; the hook fired only with silence-action any, because the default skips the current window of a detached session. A quiet long-running command looks idle too, so use it as one input to the dual-signal / hang-vs-crash gate, never a restart trigger alone.",
+      "source": "packs/2026-10-30-web-harness-lab-pack.md",
+      "tags": [
+        "tmux",
+        "watchdog",
+        "Mac CLI",
+        "heartbeat"
+      ],
+      "appliedToPlaybook": true
+    },
+    {
+      "id": "claude-sessionend-hook-1-5s-budget-no-writers-2026-10-30",
+      "date": "2026-10-30",
+      "displayDate": "Oct 30, 2026",
+      "title": "Claude Code SessionEnd hooks get a 1.5s budget; write watchdog markers on Stop/StopFailure instead",
+      "href": "https://code.claude.com/docs/en/hooks",
+      "why": "SessionEnd hooks share a 1.5-second budget (a per-hook timeout can raise it to 60s), and an open issue reports exit still kills longer work, so a heartbeat, marker, or vault note written at SessionEnd can silently vanish. Rule for the StopFailure marker-writer plan: write markers on Stop/StopFailure, and if anything must run at exit, detach it with nohup + disown and its own timeout. The Mac's ~/.claude/settings.json has no SessionEnd hook today, so this is a guard rail.",
+      "source": "packs/2026-10-30-web-harness-lab-pack.md",
+      "tags": [
+        "Claude",
+        "hooks",
+        "watchdog",
+        "vault"
+      ],
+      "appliedToPlaybook": true
+    },
+    {
+      "id": "codex-strict-config-fail-on-unknown-keys-2026-10-24",
+      "date": "2026-10-24",
+      "displayDate": "Oct 24, 2026",
+      "title": "codex exec/review --strict-config so a misspelled config key fails instead of being ignored",
+      "href": "https://github.com/openai/codex/pull/20559",
+      "why": "Codex ignores unknown config.toml keys by default, so a typo in a sandbox or approval key silently changes nothing (the same trap as launchd ignoring a misspelled Weekday). --strict-config on codex exec and codex review errors with file:line, and also checks -c overrides and [features] keys. In the installed codex-cli 0.156.1; today's config passes strict loading. Not supported on codex debug.",
+      "source": "packs/2026-10-24-web-harness-lab-pack.md",
+      "tags": [
+        "Codex",
+        "Mac CLI",
+        "routines",
+        "config",
+        "lint"
+      ],
+      "appliedToPlaybook": true
+    },
+    {
+      "id": "codex-agents-md-32kib-truncation-prompt-input-2026-10-24",
+      "date": "2026-10-24",
+      "displayDate": "Oct 24, 2026",
+      "title": "Codex silently cuts project AGENTS.md at 32 KiB; prove what a review seat sees with codex debug prompt-input",
+      "href": "https://developertoolkit.ai/en/codex/build/agents-md-optimization/",
+      "why": "All project AGENTS.md files share project_doc_max_bytes (default 32 KiB) and the overflow is dropped with only a tracing log, so the newest, most specific rules never reach Codex/Astra reviewers. Checked on the Mac today: our largest repo AGENTS.md is 45 KB, there is no project_doc_max_bytes override, and codex debug prompt-input (renders the model-visible input, no model call) showed the block ending mid-sentence at exactly 32,768 bytes, about 28% lost. Next step: raise the cap or split into nested AGENTS.md, and run prompt-input as a preflight proof before trusting a review.",
+      "source": "packs/2026-10-24-web-harness-lab-pack.md",
+      "tags": [
+        "Codex",
+        "Mac CLI",
+        "reviews",
+        "AGENTS.md",
+        "proof"
+      ],
+      "appliedToPlaybook": true
+    },
+    {
+      "id": "pmset-repeat-wake-caffeinate-routine-slots-2026-10-10",
+      "date": "2026-10-10",
+      "displayDate": "Oct 10, 2026",
+      "title": "Schedule a pmset wake before the first routine slot and wrap jobs in caffeinate -i",
+      "href": "https://napless.io/guides/schedule-mac-wake/",
+      "why": "Most missed-run ledger lines come from the MacBookPro being asleep at a slot. sudo pmset repeat wakeorpoweron a few minutes before the earliest daily slot (only one repeating wake pair is allowed), plus StartCalendarInterval jobs launched via /usr/bin/caffeinate -i, keeps the Mac up for the run; if the wake fails, calendar jobs still fire once at next wake. Check pmset -g log for Wake vs DarkWake after the first night, since caffeinate -i does nothing in DarkWake. No user wake is scheduled on the Mac today.",
+      "source": "packs/2026-10-10-web-harness-lab-pack.md",
+      "tags": [
+        "launchd",
+        "routines",
+        "Mac",
+        "missed-runs"
+      ],
+      "appliedToPlaybook": true
+    },
+    {
+      "id": "codex-exec-ignore-user-config-rules-2026-10-10",
+      "date": "2026-10-10",
+      "displayDate": "Oct 10, 2026",
+      "title": "codex exec --ignore-user-config and --ignore-rules for reproducible unattended runs",
+      "href": "https://developers.openai.com/codex/noninteractive",
+      "why": "Codex counterpart to claude -p --bare: scripted Codex reviews and kicks skip $CODEX_HOME/config.toml (auth still comes from CODEX_HOME) and user/project execpolicy rules, so a local config change cannot silently alter a routine. Pass sandbox and model as explicit flags. Both flags are in the installed codex-cli 0.156.1.",
+      "source": "packs/2026-10-10-web-harness-lab-pack.md",
+      "tags": [
+        "Codex",
+        "Mac CLI",
+        "routines",
+        "reproducibility"
+      ],
+      "appliedToPlaybook": true
+    },
+    {
+      "id": "tmux-resurrect-seat-layout-restore-2026-10-07",
+      "date": "2026-10-07",
+      "displayDate": "Oct 7, 2026",
+      "title": "tmux-resurrect restores seat sessions, layouts and working dirs after a Mac restart, while leaving agent CLIs to the watchdog",
+      "href": "https://github.com/tmux-plugins/tmux-resurrect",
+      "why": "The watchdog restarts a dead pane, but nothing rebuilds the seat sessions, windows and working directories after a reboot. tmux-resurrect saves that layout (prefix + Ctrl-s) and restores it (prefix + Ctrl-r), including exact pane layouts. By default it only relaunches a conservative program list (vi, less, top and similar), so claude, codex and muse are not re-run on restore unless added to @resurrect-processes. Leaving them out lets the watchdog start the CLIs with its proof checks instead of a blind double-start. tmux plugins are not installed on the Mac yet, so try it on one seat first. Retired 2026-11-11: unused; not applied to the playbook.",
+      "source": "packs/2026-10-07-muse-harness-lab-pack.md",
+      "tags": [
+        "tmux",
+        "watchdog",
+        "recovery",
+        "Mac CLI"
+      ],
+      "appliedToPlaybook": false
+    },
+    {
+      "id": "macos-tcc-launchd-documents-silent-deny-2026-10-06",
+      "date": "2026-10-06",
+      "displayDate": "Oct 6, 2026",
+      "title": "macOS TCC silently blocks unattended launchd jobs that touch ~/Documents",
+      "href": "https://www.bigiron.cc/guides/launchd-scheduled-jobs-that-survive-sleep-and-reboots",
+      "why": "TCC protects ~/Desktop, ~/Documents and ~/Downloads, and an unattended launchd job gets no prompt, just a silent EPERM. The harness-lab tooling and hub-stage repo live under ~/Documents, so a Mac routine moved to a LaunchAgent could run and still fail there. Grant Full Disk Access to the exact interpreter launchd invokes (not the script), or keep routine working dirs outside protected folders. Check log show --predicate 'subsystem == \"com.apple.TCC\"' after the first unattended run.",
+      "source": "packs/2026-10-06-web-harness-lab-pack.md",
+      "tags": [
+        "routines",
+        "Mac CLI",
+        "launchd",
+        "proof"
+      ],
+      "appliedToPlaybook": true
+    },
+    {
+      "id": "codex-exec-output-schema-structured-2026-10-06",
+      "date": "2026-10-06",
+      "displayDate": "Oct 6, 2026",
+      "title": "codex exec --output-schema with -o gives Codex jobs a machine-checkable JSON result",
+      "href": "https://developers.openai.com/codex/noninteractive",
+      "why": "The Codex counterpart to the claude -p --json-schema card. --output-schema asks for a final response that conforms to a JSON Schema, and -o writes it to a file, so unattended Astra reviews and routine summaries can be parsed by field instead of free text. A schema miss then shows up as a failure. Local codex-cli 0.156.1 exec --help lists both flags.",
+      "source": "packs/2026-10-06-web-harness-lab-pack.md",
+      "tags": [
+        "Codex",
+        "Mac CLI",
+        "routines",
+        "EM",
+        "proof"
+      ],
+      "appliedToPlaybook": true
+    },
+    {
+      "id": "claude-stopfailure-notification-watchdog-markers-2026-10-06",
+      "date": "2026-10-06",
+      "displayDate": "Oct 6, 2026",
+      "title": "Claude StopFailure and Notification hooks can write typed watchdog markers instead of pane-grep",
+      "href": "https://code.claude.com/docs/en/hooks",
+      "why": "StopFailure fires when a turn ends on an API error, and its matcher names the error type (rate_limit, overloaded, authentication_failed, billing_error, server_error and others). Notification with permission_prompt or idle_prompt marks a pane that is waiting on a human. Both discard hook output, so use them only to write marker files from ~/.claude/settings.json. That gives the dual-signal tmux watchdog its missing heartbeat writer: restart on transient types, leave auth, billing and limit states alone. The Mac's 2.1.221 binary has both events; cloud_credential_error needs 2.1.267+.",
+      "source": "packs/2026-10-06-web-harness-lab-pack.md",
+      "tags": [
+        "watchdog",
+        "tmux",
+        "Claude",
+        "hooks",
+        "Mac CLI"
+      ],
+      "appliedToPlaybook": false
+    },
+    {
+      "id": "claude-hook-gates-fail-open-exit2-2026-10-06",
+      "date": "2026-10-06",
+      "displayDate": "Oct 6, 2026",
+      "title": "Claude hook gates fail open: exit 1, a mistyped script path, or a timeout all let the action run",
+      "href": "https://code.claude.com/docs/en/hooks",
+      "why": "The hooks reference says exit 1 without JSON is a non-blocking error, a mistyped path in settings.json leaves the gate silently disabled, and a timed-out PreToolUse command hook doesn't block the tool call. Any fleet hook meant as a guard must exit 2 (or return a JSON deny) and be smoke-tested once with a known-bad input. Keep hard allow and deny rules in permission settings, not hooks.",
+      "source": "packs/2026-10-06-web-harness-lab-pack.md",
+      "tags": [
+        "Claude",
+        "hooks",
+        "honesty",
+        "proof",
+        "Mac CLI"
+      ],
+      "appliedToPlaybook": true
+    },
+    {
+      "id": "codex-otel-metrics-exporter-default-statsig-2026-10-05",
+      "date": "2026-10-05",
+      "displayDate": "Oct 5, 2026",
+      "title": "Codex otel.metrics_exporter defaults to statsig, so set it explicitly in user config",
+      "href": "https://developers.openai.com/codex/config-reference",
+      "why": "The config reference lists otel.metrics_exporter as none, statsig, otlp-http, or otlp-grpc, defaulting to statsig, and says a project-local .codex/config.toml can't set otel. For honest usage numbers, each Mac's user-level ~/.codex/config.toml should point Codex metrics at a local collector or turn them off rather than leave the implicit default. Retired 2026-11-11: unused; not applied to the playbook.",
+      "source": "packs/2026-10-05-web-harness-lab-pack.md",
+      "tags": [
+        "usage",
+        "honesty",
+        "Codex",
+        "Mac CLI",
+        "config"
+      ],
+      "appliedToPlaybook": false
+    },
+    {
+      "id": "codex-mcp-server-required-fail-fast-2026-10-05",
+      "date": "2026-10-05",
+      "displayDate": "Oct 5, 2026",
+      "title": "Mark MCP servers required in Codex so unattended codex exec fails fast instead of running degraded",
+      "href": "https://developers.openai.com/codex/config-reference",
+      "why": "Setting mcp_servers.<id>.required = true makes Codex fail startup or resume when that enabled MCP server can't initialize. It's the Codex counterpart to the Claude MCP-error gate already on the board: a scheduled Codex job that depends on an MCP server should die at launch rather than quietly produce a weaker result.",
+      "source": "packs/2026-10-05-web-harness-lab-pack.md",
+      "tags": [
+        "Codex",
+        "MCP",
+        "routines",
+        "EM loop",
+        "honesty"
+      ],
+      "appliedToPlaybook": true
+    },
+    {
+      "id": "claude-otel-user-settings-not-repo-no-subprocess-2026-10-05",
+      "date": "2026-10-05",
+      "displayDate": "Oct 5, 2026",
+      "title": "Put Claude OTel settings in ~/.claude/settings.json, and don't expect hooks or MCP to inherit them",
+      "href": "https://code.claude.com/docs/en/monitoring-usage",
+      "why": "The docs say Claude Code ignores OpenTelemetry exporter variables in a repo's .claude/settings.json and settings.local.json, and doesn't pass OTEL_* variables to the Bash tool, hooks, or MCP servers it spawns. Configure telemetry once per Mac seat at user level so it isn't silently on in one repo and missing everywhere else, and don't rely on hook scripts reporting into the same exporter.",
+      "source": "packs/2026-10-05-web-harness-lab-pack.md",
+      "tags": [
+        "usage",
+        "Claude",
+        "config",
+        "hooks",
+        "Mac CLI"
+      ],
+      "appliedToPlaybook": true
+    },
+    {
+      "id": "claude-code-prometheus-usage-exporter-2026-10-05",
+      "date": "2026-10-05",
+      "displayDate": "Oct 5, 2026",
+      "title": "Claude Code's built-in Prometheus exporter gives measured local usage numbers",
+      "href": "https://code.claude.com/docs/en/monitoring-usage",
+      "why": "Instead of estimating Claude seat usage, setting CLAUDE_CODE_ENABLE_TELEMETRY=1 and OTEL_METRICS_EXPORTER=prometheus exposes claude_code.token.usage and claude_code.cost.usage on a local scrape endpoint (the docs' example is localhost:9464/metrics), split by query_source (main, subagent, auxiliary) and token type. The usage dashboard could read this and label it MEASURED vs PROXY; the docs call cost_usd an estimate, so dollars stay marked as estimates.",
+      "source": "packs/2026-10-05-web-harness-lab-pack.md",
+      "tags": [
+        "usage",
+        "honesty",
+        "Claude",
+        "Mac CLI",
+        "metrics"
+      ],
+      "appliedToPlaybook": true
+    },
+    {
+      "id": "posttooluse-updatedtooloutput-schema-trap-2026-10-04",
+      "date": "2026-10-04",
+      "displayDate": "Oct 4, 2026",
+      "title": "PostToolUse updatedToolOutput must match the tool's JSON shape (Bash silent-revert trap)",
+      "href": "https://github.com/anthropics/claude-code/issues/84439",
+      "why": "A redact or compress PostToolUse hook that returns a bare string for Bash fails schema validation and silently reverts to the original output, so the hook looks like it works but doesn't. Return the tool's real object shape (stdout, stderr, interrupted, isImage, noOutputExpected) and test the hook with a known marker before trusting it in the fleet's installed agent hooks.",
+      "source": "packs/2026-10-04-muse-harness-lab-pack.md",
+      "tags": [
+        "Claude",
+        "hooks",
+        "JSON schema",
+        "honesty",
+        "proof"
+      ],
+      "appliedToPlaybook": true
+    },
+    {
+      "id": "macos-cron-no-login-keychain-use-launchagent-2026-10-04",
+      "date": "2026-10-04",
+      "displayDate": "Oct 4, 2026",
+      "title": "macOS cron can't reach the login Keychain \u2014 run Claude CLI routines as a LaunchAgent",
+      "href": "https://github.com/starlingilcruz/claude-warmup",
+      "why": "Explains 'works in Terminal, fails as a routine': cron runs in the system bootstrap context, so the Claude CLI can't read its login token from the Keychain and reports Not logged in, even with PATH fixed. A LaunchAgent loads in the GUI login session, so the Keychain lookup works and missed runs catch up after sleep. Pairs with the launchd StandardOutPath + zsh -lc PATH card for Mac CLI seats.",
+      "source": "packs/2026-10-04-muse-harness-lab-pack.md",
+      "tags": [
+        "routines",
+        "Mac CLI",
+        "launchd",
+        "Claude",
+        "Keychain"
+      ],
+      "appliedToPlaybook": true
+    },
+    {
+      "id": "dual-signal-tmux-watchdog-heartbeat-grep-2026-10-04",
+      "date": "2026-10-04",
+      "displayDate": "Oct 4, 2026",
+      "title": "Dual-signal tmux watchdog \u2014 restart only when heartbeat is stale AND pane-grep matches",
+      "href": "https://github.com/bananabay69/claude-code-watchdog",
+      "why": "Adds an AND gate to our tmux watchdog: a stale heartbeat alone only logs (idle bots go stale too), while a stale heartbeat plus a pane-grep hit (rate-limit or trust dialog) triggers a restart. Stops idle panes from thrashing restarts under launchd, and falls back to grep-only until a heartbeat writer exists. Keep the stale threshold above ~2 launchd cycles to avoid self-DoS.",
+      "source": "packs/2026-10-04-muse-harness-lab-pack.md",
+      "tags": [
+        "tmux",
+        "watchdog",
+        "Mac CLI",
+        "launchd",
+        "routines"
+      ],
+      "appliedToPlaybook": false
+    },
+    {
+      "id": "codex-review-uncommitted-base-commit-2026-10-03",
+      "date": "2026-10-03",
+      "displayDate": "Oct 3, 2026",
+      "title": "codex review \u2014 uncommitted / base / commit targets (headless Dual-LGTM)",
+      "href": "https://developers.openai.com/codex/cli/reference",
+      "why": "Stable non-interactive review: choose exactly one of --uncommitted, --base <branch>, --commit <SHA>, or a custom PROMPT (mutually exclusive). Headless second-pass for Dual-LGTM/Astra without a prompt-only review. Local codex exec review --help (0.156.1) exposes the same targets.",
+      "source": "packs/2026-10-03-web-harness-lab-pack.md",
+      "tags": [
+        "Codex",
+        "Mac CLI",
+        "EM",
+        "proof",
+        "honesty"
+      ],
+      "appliedToPlaybook": true
+    },
+    {
+      "id": "codex-exec-ephemeral-oneshot-2026-10-03",
+      "date": "2026-10-03",
+      "displayDate": "Oct 3, 2026",
+      "title": "codex exec --ephemeral \u2014 no session rollout for one-shot CI",
+      "href": "https://developers.openai.com/codex/noninteractive",
+      "why": "Official noninteractive: --ephemeral runs without persisting session rollout files. Use for Astra one-shot reviews/summaries that should not create resume targets or fill thread inventory. Complements persist-thread_id KEEP (persist only when you intend to resume). Local Codex 0.156.1 exec --help lists the flag.",
+      "source": "packs/2026-10-03-web-harness-lab-pack.md",
+      "tags": [
+        "Codex",
+        "Mac CLI",
+        "EM",
+        "routines",
+        "recovery"
+      ],
+      "appliedToPlaybook": true
+    },
+    {
+      "id": "claude-strict-mcp-config-print-2026-10-03",
+      "date": "2026-10-03",
+      "displayDate": "Oct 3, 2026",
+      "title": "--strict-mcp-config \u2014 exclusive MCP allowlist for -p",
+      "href": "https://code.claude.com/docs/en/cli-reference",
+      "why": "With --mcp-config, --strict-mcp-config ignores every other MCP source so scheduled jobs cannot silently inherit host/project servers. Complements the mcp_server_errors/plugin_errors system/init gate with an allowlist. Prefer with --bare on unattended Mac kicks. Local Claude 2.1.221 lists the flag.",
+      "source": "packs/2026-10-03-web-harness-lab-pack.md",
+      "tags": [
+        "Claude",
+        "Mac CLI",
+        "routines",
+        "MCP",
+        "honesty",
+        "proof"
+      ],
+      "appliedToPlaybook": true
+    },
+    {
+      "id": "claude-no-session-persistence-print-2026-10-03",
+      "date": "2026-10-03",
+      "displayDate": "Oct 3, 2026",
+      "title": "--no-session-persistence on one-shot claude -p jobs",
+      "href": "https://code.claude.com/docs/en/cli-reference",
+      "why": "Print-mode: do not save the session to disk (cannot resume). Stops scheduled collect/EM one-shots from polluting cwd --continue/--resume pickers and watchdog transcript corpora. Distinct from --fork-session (branching a kept session). Usable on Mac Claude 2.1.221.",
+      "source": "packs/2026-10-03-web-harness-lab-pack.md",
+      "tags": [
+        "Claude",
+        "Mac CLI",
+        "routines",
+        "recovery",
+        "honesty"
+      ],
+      "appliedToPlaybook": true
+    },
+    {
+      "id": "claude-json-schema-structured-output-2026-10-03",
+      "date": "2026-10-03",
+      "displayDate": "Oct 3, 2026",
+      "title": "claude -p --json-schema \u2192 structured_output for EM/routines",
+      "href": "https://code.claude.com/docs/en/headless",
+      "why": "Headless: pair --output-format json with --json-schema so the final payload is in structured_output (invalid schema exits with error since \u22652.1.205). Machine-checkable contract for EM/routine/collect scripts instead of free-text result parsing. Usable on Mac Claude 2.1.221.",
+      "source": "packs/2026-10-03-web-harness-lab-pack.md",
+      "tags": [
+        "Claude",
+        "Mac CLI",
+        "routines",
+        "EM",
+        "proof",
+        "honesty"
+      ],
+      "appliedToPlaybook": true
+    },
+    {
+      "id": "claude-exclude-dynamic-system-prompt-2026-10-03",
+      "date": "2026-10-03",
+      "displayDate": "Oct 3, 2026",
+      "title": "--exclude-dynamic-system-prompt-sections for multi-machine -p cache",
+      "href": "https://code.claude.com/docs/en/cli-reference",
+      "why": "Moves per-machine sections (cwd/env/memory paths/git) out of the system prompt into the first user message so the same scheduled task reuses the prompt cache across Mac/box seats. Only with the default system prompt (ignored with --system-prompt). Pair with --bare on fleet collect/EM kicks. Confirmed in local Claude 2.1.221 --help. Retired 2026-11-11: unused; not applied to the playbook.",
+      "source": "packs/2026-10-03-web-harness-lab-pack.md",
+      "tags": [
+        "Claude",
+        "Mac CLI",
+        "routines",
+        "usage",
+        "cost"
+      ],
+      "appliedToPlaybook": false
+    },
+    {
+      "id": "codex-exec-fork-headless-parallel-2026-10-02",
+      "date": "2026-10-02",
+      "displayDate": "Oct 2, 2026",
+      "title": "codex exec fork \u2014 headless fork for parallel review",
+      "href": "https://github.com/openai/codex/pull/37367",
+      "why": "codex exec fork <SESSION_ID> [PROMPT] creates a new thread from an existing session and leaves the source unchanged. Use for a second reviewer/implementer that needs shared history without mutating the first thread. Re-pass -c sandbox_mode=\u2026 on follow-ups. Local Codex 0.156.1 exposes the subcommand.",
+      "source": "packs/2026-10-02-web-harness-lab-pack.md",
+      "tags": [
+        "Codex",
+        "Mac CLI",
+        "EM",
+        "recovery",
+        "sandbox"
+      ],
+      "appliedToPlaybook": false
+    },
+    {
+      "id": "codex-auto-review-defeats-readonly-sandbox-2026-10-02",
+      "date": "2026-10-02",
+      "displayDate": "Oct 2, 2026",
+      "title": "Never set approvals_reviewer=auto_review under unattended exec + read-only",
+      "href": "https://github.com/openai/codex/issues/36570",
+      "why": "Under codex exec, approvals_reviewer=auto_review can silently defeat an explicit --sandbox read-only (writes succeed with no warning). Keep reviewer=user (or omit auto_review) for unattended Mac reviews so sandbox stays binding until a measured fix.",
+      "source": "packs/2026-10-02-web-harness-lab-pack.md",
+      "tags": [
+        "Codex",
+        "Mac CLI",
+        "sandbox",
+        "honesty",
+        "EM"
+      ],
+      "appliedToPlaybook": true
+    },
+    {
+      "id": "claude-resume-interrupted-turn-sigterm-2026-10-02",
+      "date": "2026-10-02",
+      "displayDate": "Oct 2, 2026",
+      "title": "CLAUDE_CODE_RESUME_INTERRUPTED_TURN after SIGTERM",
+      "href": "https://code.claude.com/docs/en/headless",
+      "why": "SIGTERM on claude -p exits 143 and leaves the turn unfinished; set CLAUDE_CODE_RESUME_INTERRUPTED_TURN=1 so resume continues that turn (optional MAX_AGE_MS bounds stale restarts). Complements the SIGINT/SIGTERM Observe card with the resume-side fix for launchd/watchdog kills. Usable on Mac Claude 2.1.221.",
+      "source": "packs/2026-10-02-web-harness-lab-pack.md",
+      "tags": [
+        "Claude",
+        "Mac CLI",
+        "routines",
+        "recovery",
+        "EM",
+        "watchdog"
+      ],
+      "appliedToPlaybook": false
+    },
+    {
+      "id": "claude-gate-mcp-plugin-errors-system-init-2026-10-02",
+      "date": "2026-10-02",
+      "displayDate": "Oct 2, 2026",
+      "title": "Gate CI on mcp_server_errors / plugin_errors in system/init",
+      "href": "https://code.claude.com/docs/en/headless",
+      "why": "Invalid --mcp-config entries can be skipped while -p still exits cleanly \u2014 silent tool loss for scheduled jobs. Fail the run when system/init stream-json has a non-empty mcp_server_errors or plugin_errors array (mcp_server_errors needs \u22652.1.219; Mac is 2.1.221).",
+      "source": "packs/2026-10-02-web-harness-lab-pack.md",
+      "tags": [
+        "Claude",
+        "Mac CLI",
+        "routines",
+        "honesty",
+        "proof",
+        "MCP"
+      ],
+      "appliedToPlaybook": true
+    },
+    {
+      "id": "claude-fork-session-em-branch-2026-10-02",
+      "date": "2026-10-02",
+      "displayDate": "Oct 2, 2026",
+      "title": "claude --fork-session \u2014 branch EM without mutating the source",
+      "href": "https://code.claude.com/docs/en/cli-reference",
+      "why": "Pass --fork-session with --resume/--continue to get a new session ID instead of reusing the original. Lets a second EM/review pass diverge from a known-good print session without poisoning the parent transcript. Confirmed in local Claude 2.1.221 --help.",
+      "source": "packs/2026-10-02-web-harness-lab-pack.md",
+      "tags": [
+        "Claude",
+        "Mac CLI",
+        "EM",
+        "recovery",
+        "proof"
+      ],
+      "appliedToPlaybook": false
+    },
+    {
+      "id": "vault-one-way-inbox-lane-rsync-2026-10-01",
+      "date": "2026-10-01",
+      "displayDate": "Oct 1, 2026",
+      "title": "Vault one-way mirror + _inbox/ write-back lane",
+      "href": "https://forum.obsidian.md/t/best-practices-for-using-a-vault-across-devices-and-keeping-it-accessible-to-claude/117819",
+      "why": "For box\u2194Mac Obsidian vault staging: one writer as source of truth; rsync one-way to the consumer (exclude .obsidian/ .trash/ .git/); agent writes only into _inbox/ excluded from --delete. Stops silent plugin data.json ping-pong. Fleet vault = notes vault, not HashiCorp.",
+      "source": "packs/2026-10-01-web-harness-lab-pack.md",
+      "tags": [
+        "vault",
+        "Obsidian",
+        "staging",
+        "Mac CLI",
+        "honesty"
+      ],
+      "appliedToPlaybook": true
+    },
+    {
+      "id": "flock-session-id-scheduled-claude-overlap-2026-10-01",
+      "date": "2026-10-01",
+      "displayDate": "Oct 1, 2026",
+      "title": "flock + deterministic --session-id against overlapping scheduled -p",
+      "href": "https://hidekazu-konishi.com/entry/claude_code_cicd_and_headless_automation.html",
+      "why": "Scheduled Mac CLI jobs can overlap when a slow run outlives the next tick. Wrap claude -p in flock -n (skip if held) and give each logical job a stable --session-id UUID so retries stay addressable. Distinct from launchd wake/drop-while-running KEEPs \u2014 this locks the process itself.",
+      "source": "packs/2026-10-01-web-harness-lab-pack.md",
+      "tags": [
+        "Claude",
+        "routines",
+        "Mac CLI",
+        "launchd",
+        "concurrency",
+        "proof"
+      ],
+      "appliedToPlaybook": true
+    },
+    {
+      "id": "codex-persist-thread-id-exact-resume-2026-10-01",
+      "date": "2026-10-01",
+      "displayDate": "Oct 1, 2026",
+      "title": "Persist Codex thread_id for exact exec resume (safer than --last)",
+      "href": "https://github.com/cosformula/resilient-coding-agent-skill",
+      "why": "When several Codex EM/review tasks share a machine, resume --last can grab the wrong session. Tee --json events, extract thread_id, resume that id. Safer identity handle for parallel Astra/Codex work than cwd-scoped --last.",
+      "source": "packs/2026-10-01-web-harness-lab-pack.md",
+      "tags": [
+        "Codex",
+        "tmux",
+        "EM",
+        "recovery",
+        "Mac CLI"
+      ],
+      "appliedToPlaybook": false
+    },
+    {
+      "id": "codex-exec-resume-sandbox-via-config-2026-10-01",
+      "date": "2026-10-01",
+      "displayDate": "Oct 1, 2026",
+      "title": "codex exec resume \u2014 use -c sandbox_mode=\u2026 (not -s)",
+      "href": "https://github.com/openai/codex/issues/40149",
+      "why": "Open issue: codex exec resume rejects -s/--sandbox. A resume without -c sandbox_mode can write a file that the original exec -s read-only blocked. Pass -c sandbox_mode=\"read-only\" (or workspace-write) on every resume. Corrects the 2026-09-30 tip that assumed --sandbox re-passes. Mac codex 0.156.1 resume --help lists -c only.",
+      "source": "packs/2026-10-01-web-harness-lab-pack.md",
+      "tags": [
+        "Codex",
+        "Mac CLI",
+        "EM",
+        "sandbox",
+        "recovery",
+        "proof"
+      ],
+      "appliedToPlaybook": true
+    },
+    {
+      "id": "claude-max-budget-usd-unattended-2026-10-01",
+      "date": "2026-10-01",
+      "displayDate": "Oct 1, 2026",
+      "title": "--max-budget-usd hard cap on every scheduled claude -p",
+      "href": "https://code.claude.com/docs/en/headless",
+      "why": "Print-mode hard ceiling on API spend for one -p run \u2014 stops overrun even when turn count is low but tokens are high. Pair with --max-turns and logging total_cost_usd from JSON. Usable on Mac Claude 2.1.221 today (local --help lists the flag).",
+      "source": "packs/2026-10-01-web-harness-lab-pack.md",
+      "tags": [
+        "Claude",
+        "usage",
+        "honesty",
+        "routines",
+        "Mac CLI",
+        "cost"
+      ],
+      "appliedToPlaybook": true
+    },
+    {
+      "id": "launchd-stdout-stderr-zsh-lc-path-2026-09-30",
+      "date": "2026-09-30",
+      "displayDate": "Tue 30, 2026",
+      "title": "launchd StandardOutPath + zsh -lc PATH for Mac CLI jobs",
+      "href": "https://macos-use.dev/t/claude-code-launchd-background-scheduling",
+      "why": "Common LaunchAgent mistakes: omit StandardOutPath/StandardErrorPath (silent /dev/null failures) and forget /bin/zsh -lc so nvm/fnm/~/.local/bin Claude/Codex miss launchd's minimal PATH. For fleet Mac CLI LaunchAgents: always log stdout/stderr, wrap ProgramArguments in zsh -lc, keep RunAtLoad false while iterating, test with launchctl kickstart -k. Distinct from sleep-coalesce and drop-while-running KEEPs.",
+      "source": "packs/2026-09-30-web-harness-lab-pack.md",
+      "tags": [
+        "routines",
+        "Mac CLI",
+        "launchd",
+        "proof"
+      ],
+      "appliedToPlaybook": true
+    },
+    {
+      "id": "codex-exec-resume-last-repass-sandbox-2026-09-30",
+      "date": "2026-09-30",
+      "displayDate": "Tue 30, 2026",
+      "title": "codex exec resume --last \u2014 re-pass sandbox on continue",
+      "href": "https://developers.openai.com/codex/cli/reference",
+      "why": "Official CLI reference: codex exec resume continues a non-interactive task (--last = cwd most recent; --all searches any dir). Global flags including --sandbox apply on resume \u2014 re-state workspace-write (or read-only) rather than assuming the original policy sticks. Useful for Astra EM follow-ups after interrupt; complements existing --json/--output-last-message and workspace-write KEEPs. Retired 2026-10-30: covered by playbook \u00a78 item 9 (-c sandbox_mode on resume).",
+      "source": "packs/2026-09-30-web-harness-lab-pack.md",
+      "tags": [
+        "Codex",
+        "Mac CLI",
+        "EM",
+        "recovery",
+        "proof"
+      ],
+      "appliedToPlaybook": true
+    },
+    {
+      "id": "claude-print-total-cost-usd-run-notes-2026-09-30",
+      "date": "2026-09-30",
+      "displayDate": "Tue 30, 2026",
+      "title": "Log total_cost_usd from every scheduled claude -p",
+      "href": "https://code.claude.com/docs/en/headless",
+      "why": "Headless docs: --output-format json includes total_cost_usd (+ per-model breakdown) so scripts track spend without the usage dashboard; DEV measured ~150k-token cold -p when -p loads hooks/MCP/CLAUDE.md without --bare. Fleet routines should parse cost into run notes (keep PROXY vs live quota labels separate). Pair with existing --bare KEEP.",
+      "source": "packs/2026-09-30-web-harness-lab-pack.md",
+      "tags": [
+        "Claude",
+        "usage",
+        "honesty",
+        "routines",
+        "Mac CLI"
+      ],
+      "appliedToPlaybook": false
+    },
+    {
+      "id": "claude-permission-mode-dontask-unattended-2026-09-30",
+      "date": "2026-09-30",
+      "displayDate": "Tue 30, 2026",
+      "title": "--permission-mode dontAsk for unattended -p (usable on 2.1.221)",
+      "href": "https://code.claude.com/docs/en/headless",
+      "why": "Headless docs: dontAsk denies every call that would otherwise prompt (locked-down CI) while still allowing reads/read-only commands and explicit --allowedTools / permissions.allow. Available on Mac Claude 2.1.221 today \u2014 do not wait for --permission-prompts none (\u22652.1.259, still backlog). Pair with --bare on scheduled EM/collect kicks.",
+      "source": "packs/2026-09-30-web-harness-lab-pack.md",
+      "tags": [
+        "Claude",
+        "Mac CLI",
+        "routines",
+        "EM",
+        "honesty"
+      ],
+      "appliedToPlaybook": true
+    },
+    {
+      "id": "amux-capture-pane-claude-exit-detect-2026-09-30",
+      "date": "2026-09-30",
+      "displayDate": "Tue 30, 2026",
+      "title": "amux capture-pane \u2014 detect Claude exit to shell (not just log age)",
+      "href": "https://amux.io/blog/auto-restart-ai-agents/",
+      "why": "Screen-scrape tmux capture-pane for Claude TUI alive (\u276f U+276F) vs bare $/% shell after context exhaustion; require a ~10 min last-seen-alive window so fresh/intentional shells are not restarted; 90s restart cooldown; opt-in per session. Extends grok-tmux-watchdog (log-age + Enter only) with TUI-vs-shell discrimination \u2014 dry-run first; leave auto-restart OFF on any session that posts or pays.",
+      "source": "packs/2026-09-30-web-harness-lab-pack.md",
+      "tags": [
+        "watchdog",
+        "tmux",
+        "Claude",
+        "Mac CLI",
+        "recovery"
+      ],
+      "appliedToPlaybook": false
+    },
+    {
+      "id": "launchd-calendar-drop-while-running-runs-counter-2026-09-28",
+      "date": "2026-09-28",
+      "displayDate": "Mon 28, 2026",
+      "title": "launchd calendar \u2014 drop-while-running, silent bad keys, runs-counter health",
+      "href": "https://picklog.cc/blog/launchd-startcalendarinterval-missed",
+      "why": "Measured beyond sleep/power-off: calendar firings during an in-flight job are dropped (no queue); unrecognized keys (WeekDay/Second) are silently discarded so weekly\u2192daily; launchctl print has no next-fire-date \u2014 the miss signal is runs vs expected slots. Keep LaunchAgent bodies shorter than the interval, lint Weekday spelling, and pair runs with box mac-missed-runs.jsonl as the dead-man's switch.",
+      "source": "packs/2026-09-28-web-harness-lab-pack.md",
+      "tags": [
+        "routines",
+        "Mac CLI",
+        "launchd",
+        "catch-up",
+        "proof"
+      ],
+      "appliedToPlaybook": true
+    },
+    {
+      "id": "codex-workspace-write-network-off-default-2026-09-28",
+      "date": "2026-09-28",
+      "displayDate": "Mon 28, 2026",
+      "title": "Codex unattended \u2014 workspace-write sandbox; network off unless configured",
+      "href": "https://developers.openai.com/codex/agent-approvals-security",
+      "why": "Official defaults: workspace-write keeps command network off; enable only via sandbox_workspace_write.network_access (+ optional network_proxy allowlists). Prefer codex exec --sandbox workspace-write (or read-only + never in CI) over --yolo / dangerously-bypass for Astra seats. Complements the existing --json + --output-last-message proof tip with a hard sandbox contract.",
+      "source": "packs/2026-09-28-web-harness-lab-pack.md",
+      "tags": [
+        "Codex",
+        "Mac CLI",
+        "EM",
+        "honesty",
+        "proof"
+      ],
+      "appliedToPlaybook": true
+    },
+    {
+      "id": "claude-jsonl-hang-crash-discrimination-2026-09-28",
+      "date": "2026-09-28",
+      "displayDate": "Mon 28, 2026",
+      "title": "Claude JSONL mtime + process table \u2014 hang vs crash vs clean exit",
+      "href": "https://www.neural-llm.com/blog/engineering/detecting-crashed-claude-code-sessions",
+      "why": "No stock Claude heartbeat: ~/.claude/projects JSONL mtime is the activity signal, but long tools/compact/Retry-After look stale. Pair with process table (stale+alive=hang; stale+gone+orphaned tool_use=crash). Stop hook alone cannot see crashes. Use a longer transcript threshold (30\u201345m) beside our 540s log watchdog; keep the observer read-only and snapshot TodoWrite via PostToolUse when we add recovery.",
+      "source": "packs/2026-09-28-web-harness-lab-pack.md",
+      "tags": [
+        "watchdog",
+        "Claude",
+        "Mac CLI",
+        "recovery",
+        "proof"
+      ],
+      "appliedToPlaybook": true
+    },
+    {
+      "id": "claude-bare-scripted-print-2026-09-28",
+      "date": "2026-09-28",
+      "displayDate": "Mon 28, 2026",
+      "title": "claude --bare for scripted -p \u2014 skip host hooks/MCP/CLAUDE.md",
+      "href": "https://code.claude.com/docs/en/headless",
+      "why": "Headless docs: --bare skips auto-discovery of hooks, plugins, MCP, auto memory, and CLAUDE.md so CI/scripts get the same result on every machine. Without it, -p loads project .mcp.json and ~/.claude hooks with no trust dialog. Fleet unattended EM/collect kicks should default to --bare plus explicit --allowedTools/--settings. Confirmed on Mac Claude 2.1.221.",
+      "source": "packs/2026-09-28-web-harness-lab-pack.md",
+      "tags": [
+        "Claude",
+        "Mac CLI",
+        "routines",
+        "honesty",
+        "EM"
+      ],
+      "appliedToPlaybook": true
+    },
+    {
+      "id": "claude-api-watchdog-transient-vs-limit-2026-09-28",
+      "date": "2026-09-28",
+      "displayDate": "Mon 28, 2026",
+      "title": "claude-code-api-watchdog \u2014 Continue on transient API errors; leave usage limits alone",
+      "href": "https://github.com/palios-taey/claude-code-api-watchdog",
+      "why": "Outer-loop for unattended Claude-in-tmux: two-poll debounce on stuck API Error/529/transient 429, exponential Continue backoff (2s\u2192120s, 10-attempt cap), escalate then stop; leaves real usage-limit / resets-at alone; auto-restart OFF by default. Extends grok-tmux-watchdog (log-age + Enter) with transient-vs-limit discrimination \u2014 dry-run first; --no-restart on any session that posts or pays.",
+      "source": "packs/2026-09-28-web-harness-lab-pack.md",
+      "tags": [
+        "watchdog",
+        "tmux",
+        "Claude",
+        "Mac CLI",
+        "usage"
+      ],
+      "appliedToPlaybook": true
+    },
+    {
+      "id": "agent-reliability-retry-budget-plan-permission-2026-09-28",
+      "date": "2026-09-28",
+      "displayDate": "Mon 28, 2026",
+      "title": "Agent reliability \u2014 retry/cost/timeout budgets; plan \u2260 permission; run records",
+      "href": "https://dplouffe.ca/guides/agent-reliability/",
+      "why": "Production checklist for CoS/EM: every run needs retry budget + cost ceiling + wall-clock timeout (escalate, don't degrade quietly); policy enforcement outside the reasoning loop; idempotent writes; structured run records for replay. Rollout ladder read-only \u2192 propose \u2192 reversible write \u2192 broad write matches Three-Run Proof + Tongli human gates. Next step: put budget fields on EM/routine notes.",
+      "source": "packs/2026-09-28-web-harness-lab-pack.md",
+      "tags": [
+        "EM",
+        "CoS",
+        "proof",
+        "routines",
+        "harness"
+      ],
+      "appliedToPlaybook": true
+    },
+    {
+      "id": "launchd-calendar-interval-wake-catchup-2026-09-26",
+      "date": "2026-09-26",
+      "displayDate": "Sep 26, 2026",
+      "title": "launchd StartCalendarInterval \u2014 wake catch-up, but power-off still skips",
+      "href": "https://developer.apple.com/library/archive/documentation/MacOSX/Conceptual/BPSystemStartup/Chapters/ScheduledJobs.html",
+      "why": "Apple: a launchd job scheduled with StartCalendarInterval runs when the Mac wakes if it slept through the slot (missed slots coalesce into one run), but is skipped if the Mac was off; cron and other launchd jobs simply skip. Mac-side routines should be StartCalendarInterval agents that are idempotent per date, with the box-side missed-runs ledger as the net for power-off/offline days (the 2026-09-25 gap). In playbook (2026-09-28 sync).",
+      "source": "packs/2026-09-26-web-harness-lab-pack",
+      "tags": [
+        "routines",
+        "Mac CLI",
+        "catch-up",
+        "launchd"
+      ],
+      "appliedToPlaybook": true
+    },
+    {
+      "id": "codex-exec-last-message-proof-login-status-2026-09-26",
+      "date": "2026-09-26",
+      "displayDate": "Sep 26, 2026",
+      "title": "codex exec \u2014 --json + --output-last-message proof, exec resume --last, login status probe",
+      "href": "https://developers.openai.com/codex/cli/reference.md",
+      "why": "Codex CLI reference: pair --json with --output-last-message for unattended runs (event stream + final-summary file), continue with codex exec resume --last (cwd-scoped; --all across dirs) instead of relaunching, and codex login status exits 0 when credentials are present. Gives Astra seats a file proof artifact for vault notes, a watchdog resume path, and an exit-code auth probe for the usage dashboard. In playbook (2026-09-28 sync).",
+      "source": "packs/2026-09-26-web-harness-lab-pack",
+      "tags": [
+        "Codex",
+        "Mac CLI",
+        "proof",
+        "usage",
+        "honesty"
+      ],
+      "appliedToPlaybook": true
+    },
+    {
+      "id": "claude-print-bg-wait-ceiling-sigint-2026-09-26",
+      "date": "2026-09-26",
+      "displayDate": "Sep 26, 2026",
+      "title": "claude -p drops quiet subagents at 10 min; SIGTERM leaves the turn unfinished",
+      "href": "https://code.claude.com/docs/en/headless",
+      "why": "Claude Code headless docs: -p waits for background subagents but drops partial results after 10 minutes of idle waiting (CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS), and SIGTERM exits 143 with no result for the in-progress turn while SIGINT ends it cleanly. grok-tmux-watchdog flags stale at 540s, just under that ceiling \u2014 treat the 540\u2013600s window explicitly and send SIGINT before any relaunch/resume. In playbook (2026-09-28 sync).",
+      "source": "packs/2026-09-26-web-harness-lab-pack",
+      "tags": [
+        "watchdog",
+        "tmux",
+        "Claude",
+        "Mac CLI",
+        "EM"
+      ],
+      "appliedToPlaybook": true
+    },
+    {
+      "id": "usage-surfaces-status-vs-quota-honesty-2026-09-24",
+      "date": "2026-09-24",
+      "displayDate": "Sep 24, 2026",
+      "title": "Usage honesty \u2014 session /status \u2260 plan /usage \u2260 API spend",
+      "href": "https://developers.openai.com/codex/subagents",
+      "why": "Codex subagents add model/tool cost beyond a single seat; CLI surfaces differ: session context (/status), plan quota (/usage), and Platform API org spend are not the same meter. For Tongli usage dashboard: keep PROXY labels when estimating routine fires; prefer live CLI quota bars when a seat exposes them; never invent dollar costs. Correct-step KEEP after Muse false-friend Vault noise. In playbook (2026-09-28 sync).",
+      "source": "packs/2026-09-24-muse-harness-lab-pack",
+      "tags": [
+        "usage",
+        "honesty",
+        "Codex",
+        "Mac CLI"
+      ],
+      "appliedToPlaybook": true
+    },
+    {
+      "id": "three-run-proof-observe-correct-release-2026-09-24",
+      "date": "2026-09-24",
+      "displayDate": "Sep 24, 2026",
+      "title": "Three-Run Proof \u2014 Observe \u2192 Correct \u2192 Release before Lab automation",
+      "href": "https://openai.com/index/harness-engineering/",
+      "why": "OpenAI harness engineering treats agent work as incomplete until checkable proof (review loops, live artifacts). For Harness Lab: require three independent scout seats (Observe bugs surfaced, Correct fixes pipeline, Release clean E2E) and live Pages verify before enabling daily collect/curate routines. Lab process KEEP; In playbook (2026-09-28 sync).",
+      "source": "packs/2026-09-24-web-harness-lab-pack",
+      "tags": [
+        "proof",
+        "EM",
+        "harness",
+        "routines"
+      ],
+      "appliedToPlaybook": true
+    },
+    {
+      "id": "fowler-harness-sensors-feedforward-2026-09-24",
+      "date": "2026-09-24",
+      "displayDate": "Sep 24, 2026",
+      "title": "Harness sensors \u2014 LLM-optimized feedback before human review",
+      "href": "https://martinfowler.com/articles/harness-engineering.html",
+      "why": "Martin Fowler: outer harness raises first-pass correctness and adds sensors whose signals are optimized for LLM self-correction before human eyes. Maps to CoS evidence\u2260instruction, usage miss-watch, and Three-Run Proof as a named sensor on Lab automation. Process KEEP; Retired 2026-10-30: covered by playbook \u00a71 thesis and \u00a714 Three-Run Proof.",
+      "source": "packs/2026-09-24-web-populate-harness-lab-pack",
+      "tags": [
+        "harness",
+        "CoS",
+        "EM",
+        "proof"
+      ],
+      "appliedToPlaybook": true
+    },
+    {
+      "id": "claude-gateway-credential-usage-honesty-2026-09-24",
+      "date": "2026-09-24",
+      "displayDate": "Sep 24, 2026",
+      "title": "Claude gateway \u2014 BASE_URL alone under-counts usage",
+      "href": "https://code.claude.com/docs/en/gateways",
+      "why": "Claude Code docs: setting only ANTHROPIC_BASE_URL still uses the saved claude.ai subscription credential, so a usage proxy can silently under-count. Honest fleet metering needs a gateway credential (gateway /login or ANTHROPIC_AUTH_TOKEN for a self-hosted gateway) when routing through a proxy. Lab KEEP for usage-dashboard honesty; no secrets published. appliedToPlaybook false. Retired 2026-11-11: unused; not applied to the playbook.",
+      "source": "packs/2026-09-24-dsh-harness-lab-pack",
+      "tags": [
+        "usage",
+        "honesty",
+        "Claude",
+        "Mac CLI",
+        "proxy"
+      ],
+      "appliedToPlaybook": false
+    }
+  ]
+}
